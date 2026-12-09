@@ -1,0 +1,46 @@
+{
+  "name": "yk-muzik",
+  "version": "0.1.0",
+  "description": "Türkçe şarkı sözü yazımı için MCP sunucusu: hece, kafiye, ahenk, duygu kontrolü ve Suno için Türk sound'u. MCP server for writing Turkish song lyrics.",
+  "type": "module",
+  "bin": {
+    "yk-muzik": "dist/server.js"
+  },
+  "main": "dist/server.js",
+  "files": [
+    "dist",
+    "data",
+    "skills",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "start": "node dist/server.js",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "turkish",
+    "lyrics",
+    "şarkı sözü",
+    "suno",
+    "claude"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

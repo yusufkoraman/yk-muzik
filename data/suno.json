@@ -1,0 +1,65 @@
+{
+  "aciklama": "Suno için Türk sound'u sözlüğü. 'stil' alanları Suno'nun Style kutusuna giden İngilizce ifadelerdir (Suno İngilizce etiketleri daha iyi anlıyor). 'durum': 'öneri' = topluluk kaynaklarından, henüz bizim denememiz yok; 'denendi' = gerçek denemede iyi sonuç verdi. Denedikçe güncelle.",
+  "tarzlar": {
+    "pop": { "stil": "Turkish pop", "vokal": "warm male vocal", "enstrumanlar": ["yaylılar", "darbuka", "kanun"], "tempo": 100, "usul": "4/4", "durum": "öneri" },
+    "arabesk": { "stil": "Turkish arabesque, dramatic", "vokal": "emotional male vocal with melismatic phrasing", "enstrumanlar": ["yaylılar", "keman", "bağlama", "darbuka"], "tempo": 76, "usul": "4/4 ağır", "makam": "hicaz", "durum": "öneri" },
+    "türkü": { "stil": "Turkish folk (türkü), Anatolian", "vokal": "raw folk vocal", "enstrumanlar": ["bağlama", "kaval"], "tempo": 90, "usul": "aksak 9/8", "makam": "hüseyni", "durum": "öneri" },
+    "fantezi": { "stil": "Turkish fantezi, 80s Turkish pop-folk", "vokal": "emotional male vocal", "enstrumanlar": ["bağlama", "yaylılar", "darbuka", "klarnet"], "tempo": 96, "usul": "4/4", "makam": "uşşak", "durum": "öneri" },
+    "sanat": { "stil": "Turkish classical art song (şarkı), fasıl ensemble", "vokal": "refined vocal with ornaments", "enstrumanlar": ["kanun", "ud", "ney", "keman"], "tempo": 70, "usul": "aksak semai 10/8", "makam": "nihavend", "durum": "öneri" },
+    "roman": { "stil": "Turkish Roman havası, Romani dance music", "vokal": "energetic vocal", "enstrumanlar": ["klarnet", "darbuka", "keman", "kanun"], "tempo": 120, "usul": "9/8 Roman havası (2+2+2+3)", "makam": "hicaz", "durum": "öneri" },
+    "rock": { "stil": "Turkish rock", "vokal": "gritty male vocal", "enstrumanlar": ["elektro gitar", "bağlama"], "tempo": 120, "usul": "4/4", "durum": "öneri" },
+    "anadolu rock": { "stil": "Anatolian rock, 70s psychedelic, fuzz guitar meets saz", "vokal": "soulful male vocal", "enstrumanlar": ["elektro bağlama", "elektro gitar", "org"], "tempo": 110, "usul": "4/4", "makam": "hüseyni", "durum": "öneri" },
+    "rap": { "stil": "Turkish rap, boom bap", "vokal": "Turkish rap flow", "enstrumanlar": ["bağlama örneği", "davul makinesi"], "tempo": 90, "usul": "4/4", "durum": "öneri" }
+  },
+  "enstrumanlar": {
+    "klarnet": { "stil": "Turkish G clarinet lead with expressive glissandos", "intro": "solo Turkish clarinet taksim", "durum": "öneri" },
+    "keman": { "stil": "Turkish violin with slides and ornaments", "intro": "emotional solo violin taksim", "durum": "öneri" },
+    "kanun": { "stil": "kanun zither with plucked tremolo runs", "intro": "solo kanun taksim, plucked runs", "durum": "öneri" },
+    "yaylılar": { "stil": "lush Turkish string section, unison melodies", "intro": "sweeping string section unison", "durum": "öneri" },
+    "bağlama": { "stil": "prominent bağlama saz, plucked", "intro": "bağlama saz solo", "durum": "öneri" },
+    "elektro bağlama": { "stil": "electric bağlama saz with fuzz", "intro": "electric saz riff", "durum": "öneri" },
+    "ud": { "stil": "oud", "intro": "solo oud taksim", "durum": "öneri" },
+    "ney": { "stil": "breathy ney flute", "intro": "solo ney, breathy and slow", "durum": "öneri" },
+    "kaval": { "stil": "kaval shepherd flute", "intro": "solo kaval", "durum": "öneri" },
+    "darbuka": { "stil": "darbuka percussion", "durum": "öneri" },
+    "davul zurna": { "stil": "davul and zurna", "intro": "zurna call over davul", "durum": "öneri" },
+    "kemençe": { "stil": "Black Sea kemençe, fast", "intro": "kemençe solo", "durum": "öneri" },
+    "elektro gitar": { "stil": "electric guitar", "durum": "öneri" },
+    "org": { "stil": "vintage organ", "durum": "öneri" },
+    "bağlama örneği": { "stil": "sampled bağlama loop", "durum": "öneri" },
+    "davul makinesi": { "stil": "hard drums", "durum": "öneri" }
+  },
+  "makamlar": {
+    "hicaz": { "stil": "Hicaz makam melody (augmented second), longing", "duygular": ["özlem", "ayrılık", "gurbet", "sitem"] },
+    "nihavend": { "stil": "Nihavend makam, melancholic minor", "duygular": ["yalnızlık", "nostalji", "kabulleniş"] },
+    "kürdi": { "stil": "Kürdi makam, dark and intimate", "duygular": ["aşk", "yalnızlık"] },
+    "uşşak": { "stil": "Uşşak makam, folk-like and tender", "duygular": ["aşk", "özlem"] },
+    "hüseyni": { "stil": "Hüseyni makam, Anatolian folk feel", "duygular": ["gurbet", "isyan"] },
+    "rast": { "stil": "Rast makam, bright and grounded", "duygular": ["umut", "coşku"] },
+    "saba": { "stil": "Saba makam, deeply sorrowful", "duygular": ["ayrılık", "yalnızlık"] },
+    "hüzzam": { "stil": "Hüzzam makam, bittersweet", "duygular": ["nostalji", "özlem"] }
+  },
+  "duyguStil": {
+    "aşk": "romantic, tender",
+    "ayrılık": "heartbroken, melancholic",
+    "özlem": "longing, yearning",
+    "gurbet": "longing for home, nostalgic",
+    "isyan": "defiant, intense",
+    "öfke": "angry, intense",
+    "sitem": "reproachful, bittersweet",
+    "umut": "hopeful, uplifting",
+    "kabulleniş": "calm, resigned",
+    "yalnızlık": "lonely, intimate",
+    "coşku": "joyful, danceable",
+    "nostalji": "nostalgic, warm"
+  },
+  "haricTut": "Arabic pop, Middle Eastern, Bollywood, Indian, Greek, flamenco, English lyrics",
+  "ipuclari": [
+    "Style kutusunda en önemli şeyleri başa yaz: tarz, 'sung in Turkish', ana enstrüman.",
+    "Sözleri Custom Mode'da ş, ç, ğ, ı, ö, ü harfleriyle yaz; Suno Türkçeyi bu sayede doğru telaffuz eder.",
+    "'Middle Eastern' ya da genel 'Turkish' yazma; Arap müziğine kayar. Tarzı ve enstrümanı adıyla söyle.",
+    "Suno çeyrek sesleri tam çalamaz; makam adı ton rengini yine de yönlendirir. Hicaz ve Nihavend en iyi tanınanlar.",
+    "Her denemede tek bir şeyi değiştir (sadece enstrüman, sadece makam) ve sonucu not et.",
+    "Enstrümanı hem Style kutusunda hem sözlerdeki [Intro: ...] etiketinde söylemek etkisini artırır."
+  ]
+}

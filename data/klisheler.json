@@ -1,0 +1,27 @@
+{
+  "aciklama": "Şarkıyı yapay ya da çeviri gibi gösteren kalıplar. 'oneri' alanı neyin yerine ne düşünülebileceğini söyler. İstediğin gibi ekleyebilirsin.",
+  "kaliplar": [
+    { "ifade": "ruhumun derinlik", "tur": "klişe", "oneri": "Ruhu anlatmak yerine somut bir an yaz: gece üçte açılan eski bir mesaj gibi." },
+    { "ifade": "kalbimin en derin", "tur": "klişe", "oneri": "Kalp yerine bir nesne ya da yer kullan." },
+    { "ifade": "sonsuz aşk", "tur": "klişe", "oneri": "Sonsuzluğu söyleme, göster: 'yirmi yıl aynı çay bardağı'." },
+    { "ifade": "yıldızlar şahit", "tur": "klişe", "oneri": "Şahit olarak gerçek bir yer ya da kişi seç." },
+    { "ifade": "kalbimi parçalara ayır", "tur": "çeviri", "oneri": "Türkçede 'kalbimi kırdın' ya da daha somut bir ifade." },
+    { "ifade": "seni özlemekten kendimi alamıyorum", "tur": "çeviri", "oneri": "'Özledim işte' gibi kısa ve konuşma dilinde." },
+    { "ifade": "kalbim senin için atıyor", "tur": "çeviri", "oneri": "İngilizce 'my heart beats for you' kalıbı; Türkçede doğal değil." },
+    { "ifade": "sensiz nefes alamıyorum", "tur": "klişe", "oneri": "Nefes yerine gündelik bir alışkanlığın bozulmasını anlat." },
+    { "ifade": "gözlerinde kayboldum", "tur": "klişe", "oneri": "Gözlerin rengini ya da bakışın bir anını anlat." },
+    { "ifade": "dünyam karardı", "tur": "klişe", "oneri": "Kararan şeyi küçült: oda, ekran, sokak lambası." },
+    { "ifade": "aşkın ateşi", "tur": "klişe", "oneri": "Ateş yerine daha özgün bir sıcaklık imgesi." },
+    { "ifade": "gönlümün sultanı", "tur": "klişe", "oneri": "Eski kalıp; bilinçli bir arabesk göndermesi değilse kaçın." },
+    { "ifade": "kalbimin anahtarı", "tur": "klişe", "oneri": "Gerçek bir anahtarı anlat: kapıda unutulan anahtar gibi." },
+    { "ifade": "sonsuza dek", "tur": "klişe", "oneri": "Belirli bir zaman ver: 'bu kış', 'otuz yaşıma kadar'." },
+    { "ifade": "her şeyimsin", "tur": "klişe", "oneri": "Hangi şey olduğunu söyle." },
+    { "ifade": "seninle tamamlandım", "tur": "çeviri", "oneri": "'You complete me' çevirisi gibi duruyor." },
+    { "ifade": "bunu hak etmiyorum", "tur": "çeviri", "oneri": "'I don't deserve this' çevirisi; 'Bu bana reva mı' gibi yerli bir ifade düşün." },
+    { "ifade": "günün sonunda", "tur": "çeviri", "oneri": "'At the end of the day' çevirisi; 'neticede', 'yine de' kullan." },
+    { "ifade": "kalbim kırık", "tur": "klişe", "oneri": "Kırıklığı bir olayla göster." },
+    { "ifade": "gözyaşlarım sel oldu", "tur": "klişe", "oneri": "Ağlamayı küçük bir ayrıntıyla anlat." },
+    { "ifade": "melek yüzlü", "tur": "klişe", "oneri": "Yüzde gerçek bir ayrıntı seç." },
+    { "ifade": "kader bizi ayırdı", "tur": "klişe", "oneri": "Ayrılığın asıl sebebini, küçük de olsa, söyle." }
+  ]
+}

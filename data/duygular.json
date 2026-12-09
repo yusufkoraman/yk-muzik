@@ -1,0 +1,407 @@
+{
+  "aciklama": "Duygu sözlüğü. 'kokler' kelime başlarıdır, ekli halleri de eşleşir (özle → özledim). Başında '=' olanlar yalnızca tam kelimeyle eşleşir (=yar, yarın'ı yakalamasın diye). Boşluklu olanlar ifade olarak aranır. 'karsit' aynı bölümde çatışan duygulardır. 'imgeler' somut Türkçe imge önerileridir. 'akislar' her ana duygu için [Kıta 1, Nakarat, Kıta 2] duygu sırasıdır. Serbestçe genişletilebilir.",
+  "duygular": {
+    "aşk": {
+      "tanim": "Birine tutkun olmak, yakınlık, sıcaklık",
+      "kokler": [
+        "sev",
+        "aşk",
+        "aşık",
+        "=yar",
+        "canım",
+        "gönül",
+        "sarıl",
+        "öp",
+        "dokun",
+        "gülüş",
+        "gülümse",
+        "kalbim",
+        "sevgili",
+        "bakış",
+        "tutku",
+        "=yarim",
+        "=yare"
+      ],
+      "karsit": [
+        "öfke",
+        "kabulleniş"
+      ],
+      "imgeler": [
+        "aynı bardaktan içilen çay",
+        "omzunda uyuyakalmak",
+        "elin cebimde",
+        "telefonun ilk çalışı",
+        "balkonda iki sandalye",
+        "saçına takılan yaprak",
+        "yağmurda tek şemsiye"
+      ]
+    },
+    "ayrılık": {
+      "tanim": "Gidiş, kopuş, bir şeyin bitmesi",
+      "kokler": [
+        "git",
+        "gid",
+        "ayrıl",
+        "bitti",
+        "bitir",
+        "veda",
+        "elveda",
+        "=son",
+        "bırak",
+        "terk",
+        "uzak",
+        "kapı",
+        "valiz",
+        "bavul"
+      ],
+      "karsit": [
+        "coşku"
+      ],
+      "imgeler": [
+        "kapıda unutulan anahtar",
+        "yarım kalmış kahve",
+        "boşalan dolap",
+        "son otobüs",
+        "silinmeyen numara",
+        "iade edilen kitap",
+        "peronda el sallamak"
+      ]
+    },
+    "özlem": {
+      "tanim": "Uzaktaki birini ya da bir şeyi istemek",
+      "kokler": [
+        "özle",
+        "özlü",
+        "hasret",
+        "hatıra",
+        "anı",
+        "eskiden",
+        "hatırla",
+        "kokun",
+        "sesin",
+        "keşke",
+        "yokluğ",
+        "uzakta"
+      ],
+      "karsit": [
+        "öfke",
+        "coşku"
+      ],
+      "imgeler": [
+        "yastıkta kalan koku",
+        "eski bir sesli mesaj",
+        "dolaptaki kazak",
+        "aynı şarkı radyoda",
+        "fotoğraftaki gülüş",
+        "pencere kenarında bekleyen çay"
+      ]
+    },
+    "gurbet": {
+      "tanim": "Memleketten, sevdiklerinden uzakta olmak",
+      "kokler": [
+        "gurbet",
+        "memleket",
+        "sıla",
+        "yol",
+        "tren",
+        "otogar",
+        "istasyon",
+        "mektup",
+        "anne",
+        "baba",
+        "köy",
+        "elâlem",
+        "el kapısı",
+        "dönüş"
+      ],
+      "karsit": [
+        "coşku"
+      ],
+      "imgeler": [
+        "otogarda sabah",
+        "annenin gönderdiği koli",
+        "trenin camındaki buğu",
+        "bayramda boş masa",
+        "telefonda köpek sesi",
+        "valizdeki bir avuç toprak"
+      ]
+    },
+    "isyan": {
+      "tanim": "Hayata, kadere ya da birine karşı başkaldırı",
+      "kokler": [
+        "isyan",
+        "yeter",
+        "neden",
+        "niye",
+        "kader",
+        "felek",
+        "dünya",
+        "zalim",
+        "haksız",
+        "bağır",
+        "=kır",
+        "yık",
+        "lanet",
+        "reva"
+      ],
+      "karsit": [
+        "kabulleniş",
+        "aşk"
+      ],
+      "imgeler": [
+        "kırılan bardak",
+        "çarpılan kapı",
+        "gece yarısı yüksek sesle radyo",
+        "yırtılan mektup",
+        "duvara atılan telefon"
+      ]
+    },
+    "öfke": {
+      "tanim": "Kırgınlıktan doğan kızgınlık",
+      "kokler": [
+        "öfke",
+        "kızgın",
+        "nefret",
+        "yalan",
+        "yalancı",
+        "ihanet",
+        "aldat",
+        "sus",
+        "defol",
+        "utan",
+        "hesap"
+      ],
+      "karsit": [
+        "aşk",
+        "özlem"
+      ],
+      "imgeler": [
+        "iade edilen yüzük",
+        "çöpe atılan fotoğraf",
+        "engellenen numara",
+        "kapı önüne konan eşyalar"
+      ]
+    },
+    "sitem": {
+      "tanim": "Sevdiğine kırgınlığını hafifçe söylemek",
+      "kokler": [
+        "sitem",
+        "kırıl",
+        "kırgın",
+        "hani",
+        "neden",
+        "vefa",
+        "vefasız",
+        "unuttun",
+        "aramadın",
+        "sormadın",
+        "hiç mi"
+      ],
+      "karsit": [
+        "coşku"
+      ],
+      "imgeler": [
+        "okundu ama cevapsız mesaj",
+        "doğum gününde sessiz telefon",
+        "boş kalan sandalye",
+        "hatırlanmayan bir söz"
+      ]
+    },
+    "umut": {
+      "tanim": "Yarının daha iyi olacağına inanmak",
+      "kokler": [
+        "umut",
+        "yarın",
+        "belki",
+        "sabah",
+        "güneş",
+        "bahar",
+        "yeniden",
+        "başla",
+        "inan",
+        "dön",
+        "aydınlık",
+        "doğ"
+      ],
+      "karsit": [
+        "yalnızlık"
+      ],
+      "imgeler": [
+        "sabahın ilk vapuru",
+        "camdaki ilk güneş",
+        "saksıda yeni yaprak",
+        "yeni boyanmış duvar",
+        "ilk kar"
+      ]
+    },
+    "kabulleniş": {
+      "tanim": "Olanı kabul etmek, sakinleşmek",
+      "kokler": [
+        "geçti",
+        "geç",
+        "olsun",
+        "kader",
+        "neyse",
+        "zaman",
+        "alıştım",
+        "alış",
+        "sakin",
+        "huzur",
+        "boşver"
+      ],
+      "karsit": [
+        "isyan",
+        "öfke"
+      ],
+      "imgeler": [
+        "küllükte sönen sigara",
+        "yeniden yerleşen oda",
+        "toplanmış yatak",
+        "pencereyi açmak"
+      ]
+    },
+    "yalnızlık": {
+      "tanim": "Kimsesizlik, içe kapanma",
+      "kokler": [
+        "yalnız",
+        "kimse",
+        "tek başına",
+        "sessiz",
+        "boş",
+        "gece",
+        "duvar",
+        "karanlık",
+        "kimsesiz",
+        "sensiz"
+      ],
+      "karsit": [
+        "coşku"
+      ],
+      "imgeler": [
+        "tek tabak bulaşık",
+        "televizyonun mavi ışığı",
+        "çalmayan kapı zili",
+        "boş otobüs durağı",
+        "gece üçte mutfak"
+      ]
+    },
+    "coşku": {
+      "tanim": "Neşe, dans, kutlama",
+      "kokler": [
+        "dans",
+        "oyna",
+        "eğlen",
+        "neşe",
+        "gül",
+        "şarkı",
+        "düğün",
+        "halay",
+        "bayram",
+        "kutla",
+        "zıpla",
+        "=çal",
+        "davul",
+        "çalsın"
+      ],
+      "karsit": [
+        "yalnızlık",
+        "ayrılık",
+        "özlem"
+      ],
+      "imgeler": [
+        "düğünde halay başı",
+        "yaz akşamı sahil",
+        "kırmızı mendil",
+        "davul zurna sesi",
+        "açık arabada şarkı"
+      ]
+    },
+    "nostalji": {
+      "tanim": "Geçmişe tatlı-acı bakış",
+      "kokler": [
+        "eskiden",
+        "çocukluk",
+        "mahalle",
+        "kaset",
+        "plak",
+        "eski",
+        "hatırla",
+        "o zaman",
+        "o yıllar",
+        "ilk"
+      ],
+      "karsit": [
+        "öfke"
+      ],
+      "imgeler": [
+        "mahalle bakkalı",
+        "kasetten çalan şarkı",
+        "siyah beyaz fotoğraf",
+        "okul önlüğü",
+        "bayram harçlığı"
+      ]
+    }
+  },
+  "akislar": {
+    "aşk": [
+      "aşk",
+      "coşku",
+      "aşk"
+    ],
+    "ayrılık": [
+      "özlem",
+      "ayrılık",
+      "kabulleniş"
+    ],
+    "özlem": [
+      "nostalji",
+      "özlem",
+      "umut"
+    ],
+    "gurbet": [
+      "yalnızlık",
+      "gurbet",
+      "umut"
+    ],
+    "isyan": [
+      "sitem",
+      "isyan",
+      "isyan"
+    ],
+    "öfke": [
+      "sitem",
+      "öfke",
+      "kabulleniş"
+    ],
+    "sitem": [
+      "aşk",
+      "sitem",
+      "sitem"
+    ],
+    "umut": [
+      "yalnızlık",
+      "umut",
+      "umut"
+    ],
+    "kabulleniş": [
+      "ayrılık",
+      "kabulleniş",
+      "umut"
+    ],
+    "yalnızlık": [
+      "yalnızlık",
+      "yalnızlık",
+      "özlem"
+    ],
+    "coşku": [
+      "coşku",
+      "coşku",
+      "coşku"
+    ],
+    "nostalji": [
+      "nostalji",
+      "nostalji",
+      "özlem"
+    ]
+  }
+}
