@@ -113,7 +113,8 @@ export function satirKafiye(s1: string, s2: string): KafiyeSonucu {
 }
 
 function kafiyeli(s: KafiyeSonucu): boolean {
-  return s.tur === "tam" || s.tur === "asonans" || s.tur === "zengin" || (s.tur === "yarım" && s.redif.length > 0) || s.tur === "sadece redif";
+  // Yarım kafiye de Türk şiirinde kafiye sayılır (ana ~ sıla ~ daha)
+  return s.tur !== "yok";
 }
 
 export interface BolumKafiyeRaporu {
