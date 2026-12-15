@@ -9,7 +9,7 @@ Amaç: Gerçek bir Türk söz yazarının elinden çıkmış gibi duran sözler.
 
 Yapay zekâ sözlerinin en belirgin kusuru her şeyi olduğu gibi söylemesidir: "otogarda bekliyorum, seni özledim, ayrılık çok zor". Bu, çocuk yazmış gibi durur. Türk şarkısında duygu benzetmeyle, mecazla, kinayeyle ve deyimle taşınır.
 
-## Varsayılan yapı
+## Varsayılan yapı (kullanıcının tercihi)
 
 Şarkı 3 kıtadan oluşur; biri NAKARATtır ve iki kez tekrar edilir:
 
@@ -76,14 +76,15 @@ MCP bağlı değilse aynı adımları kendin uygula: biçimi seç, heceleri say,
 
 - Nakarat ana duyguyu taşır. Kıta 1 durumu kurar, Kıta 2 bir şeyi değiştirir (zaman geçer, bir karar verilir).
 - Bir bölümde duygu değişiyorsa sebebini göster; sebepsiz sıçrama (özlemden bir anda öfkeye) kopukluk yaratır.
-- Her satır bir önceki satırla aynı sahnede ya da aynı düşüncede olsun.
+- Her satır bir önceki satırla aynı sahnede ya da aynı düşüncede olsun. Satırlar ayrı ayrı güzel ama birbirinden kopuksa, sahneyi tek bir ana bağla.
 
 ## Ritim ve melodiye oturma
 
 - Biçimin hece ölçüsüne uy; aynı kıtadaki satırlar ±1 hece. Kıta 1 ve Kıta 2 satır satır eşleşsin.
 - Durak yerinde kelime bölünmesin (11'li: 6+5 ya da 4+4+3; 8'li: 4+4; 7'li: 4+3).
 - Satır sonlarında ve nakaratta, uzatılacak notalara açık hece (ünlüyle biten) daha rahat oturur.
-- Nakarat kısa, tekrar edilebilir ve akılda kalıcı olsun.
+- Nakarat kısa, tekrar edilebilir ve akılda kalıcı olsun; ana fikri ya da başlığı taşısın.
+- Satırları sesli okunduğunda takılmayacak şekilde yaz; üst üste üç ünsüz gelen geçişlerden kaçın.
 
 ## Örnek (düz → imgeli)
 
