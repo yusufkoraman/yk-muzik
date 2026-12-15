@@ -27,7 +27,10 @@
     "elektro gitar": { "stil": "electric guitar", "durum": "öneri" },
     "org": { "stil": "vintage organ", "durum": "öneri" },
     "bağlama örneği": { "stil": "sampled bağlama loop", "durum": "öneri" },
-    "davul makinesi": { "stil": "hard drums", "durum": "öneri" }
+    "davul makinesi": { "stil": "hard drums", "durum": "öneri" },
+    "tulum": { "stil": "Black Sea tulum bagpipe, droning and fast", "intro": "tulum solo", "durum": "öneri" },
+    "sipsi": { "stil": "sipsi reed pipe, shrill and dancing", "intro": "sipsi solo", "durum": "öneri" },
+    "şelpe bağlama": { "stil": "fingerstyle bağlama (şelpe), percussive hand strikes, no plectrum", "intro": "solo şelpe bağlama, finger-tapped", "durum": "öneri" }
   },
   "makamlar": {
     "hicaz": { "stil": "Hicaz makam melody (augmented second), longing", "duygular": ["özlem", "ayrılık", "gurbet", "sitem"] },
@@ -37,7 +40,17 @@
     "hüseyni": { "stil": "Hüseyni makam, Anatolian folk feel", "duygular": ["gurbet", "isyan"] },
     "rast": { "stil": "Rast makam, bright and grounded", "duygular": ["umut", "coşku"] },
     "saba": { "stil": "Saba makam, deeply sorrowful", "duygular": ["ayrılık", "yalnızlık"] },
-    "hüzzam": { "stil": "Hüzzam makam, bittersweet", "duygular": ["nostalji", "özlem"] }
+    "hüzzam": { "stil": "Hüzzam makam, bittersweet", "duygular": ["nostalji", "özlem"] },
+    "muhayyerkürdi": { "stil": "Muhayyerkürdi makam, high-pitched lament descending to a dark Kürdi finish", "duygular": ["ayrılık", "yalnızlık"] },
+    "acemkürdi": { "stil": "Acemkürdi makam, dark and intimate", "duygular": ["yalnızlık"] },
+    "karcığar": { "stil": "Karcığar makam, restless and bittersweet", "duygular": ["sitem"] },
+    "segâh": { "stil": "Segâh makam, mystical and grave", "duygular": ["kabulleniş"] },
+    "nikriz": { "stil": "Nikriz makam, proud and bittersweet", "duygular": ["isyan"] },
+    "gülizar": { "stil": "Gülizar makam, tender Anatolian folk mode", "duygular": ["özlem"] },
+    "gerdaniye": { "stil": "Gerdaniye makam, high and open Anatolian folk mode", "duygular": ["özlem"] },
+    "muhayyer": { "stil": "Muhayyer makam, high-register Anatolian lament", "duygular": ["ayrılık"] },
+    "mahur": { "stil": "Mahur makam, bright and stately", "duygular": ["umut", "coşku"] },
+    "acemaşiran": { "stil": "Acemaşiran makam, warm and stately", "duygular": ["kabulleniş"] }
   },
   "duyguStil": {
     "aşk": "romantic, tender",
