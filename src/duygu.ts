@@ -65,7 +65,7 @@ export function duyguHaritasiOlustur(anaDuygu: string, konu?: string, bolumAdlar
     anaDuygu: ana,
     bolumler,
     ipucu:
-      "Nakarat ana duyguyu taşır ve iki kez tekrarlanır. Kıtalar hikâyeyi ilerletir: Kıta 1 durumu ve yeri kurar, Kıta 2 bir şeyi değiştirir (zaman geçer, bir karar verilir). Her kıtada en az bir somut imge kullan; aynı imgeyi iki kıtada tekrar etme.",
+      "Nakarat ana duyguyu taşır ve iki kez tekrarlanır. Kıtalar hikâyeyi ilerletir: Kıta 1 durumu kurar, Kıta 2 bir şeyi değiştirir (zaman geçer, bir karar verilir). Duyguyu ve konuyu adıyla söyleme; imgeyle sezdir. Benzetme, mecaz ve deyim adayları için imge_oner aracını çağır ve tek bir imge alanında kal.",
   };
 }
 

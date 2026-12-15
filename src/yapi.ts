@@ -3,6 +3,49 @@
 export const TARZLAR = ["pop", "arabesk", "türkü", "rock", "rap", "fantezi", "sanat", "roman", "anadolu rock"] as const;
 export type Tarz = (typeof TARZLAR)[number];
 
+export const BICIMLER = ["koşma", "mani", "semai", "türkü"] as const;
+export type Bicim = (typeof BICIMLER)[number];
+
+export interface BicimTanimi {
+  hece: number;
+  durak: string;
+  /** Kabul edilen kafiye düzenleri. Aynı harf kafiyeli satırlar, x serbest satır. */
+  kita: string[];
+  nakarat: string[];
+  not: string;
+}
+
+export const BICIM_TANIMLARI: Record<Bicim, BicimTanimi> = {
+  koşma: {
+    hece: 11,
+    durak: "6+5 / 4+4+3",
+    kita: ["abab", "xaxa", "aaab"],
+    nakarat: ["aaxa", "aaab", "aaaa"],
+    not: "Halk şiirinin en yaygın biçimi. İlk dörtlük abab ya da xaxa; sonraki dörtlüklerde ilk üç satır kendi arasında, son satır ilk dörtlüğe bağlanır (cccb). Şarkıda nakarat bu bağlantıyı taşıyabilir. Redif çok yaygın ve doğal.",
+  },
+  mani: {
+    hece: 7,
+    durak: "4+3",
+    kita: ["aaxa"],
+    nakarat: ["aaxa"],
+    not: "Dört satır, 7'li hece. 1, 2 ve 4. satırlar kafiyeli, 3. satır serbest. İlk iki satır çoğu zaman bir imge ya da ortam kurar; asıl söz son iki satırda söylenir.",
+  },
+  semai: {
+    hece: 8,
+    durak: "4+4",
+    kita: ["abab", "xaxa", "aaab"],
+    nakarat: ["aaxa", "aaab", "aaaa"],
+    not: "8'li hece, ezgiyle söylenmeye en yatkın biçim. Kafiye düzeni koşma gibi; satırlar daha kısa ve akıcı.",
+  },
+  türkü: {
+    hece: 8,
+    durak: "4+4 / 4+4+3",
+    kita: ["aaab", "aaaa", "abab", "xaxa"],
+    nakarat: ["aaxa", "aaaa", "xaxa", "aaab"],
+    not: "Kıtadan sonra tekrar eden bağlama (kavuştak) gelir. 8'li ya da 11'li hece; redif ve tekrar çok yaygın.",
+  },
+};
+
 interface Sablon {
   kitaHece: number;
   nakaratHece: number;
@@ -25,24 +68,33 @@ const SABLONLAR: Record<Tarz, Sablon> = {
 
 export interface YapiSablonu {
   tarz: Tarz;
-  bolumler: { etiket: string; satir: number; hedefHece: number; durak?: string }[];
+  bicim?: { ad: Bicim; not: string };
+  bolumler: { etiket: string; satir: number; hedefHece: number; durak?: string; kafiyeDuzeni?: string[] }[];
   not: string;
   genelKurallar: string[];
 }
 
-export function yapiSablonu(tarz: Tarz, secenek: { olcu?: number; satirSayisi?: number } = {}): YapiSablonu {
+export function yapiSablonu(
+  tarz: Tarz,
+  secenek: { olcu?: number; satirSayisi?: number; bicim?: Bicim } = {},
+): YapiSablonu {
   const s = SABLONLAR[tarz];
-  const kitaHece = secenek.olcu ?? s.kitaHece;
-  const nakaratHece = secenek.olcu ?? s.nakaratHece;
-  const satir = secenek.satirSayisi ?? s.satirSayisi;
-  const durak = secenek.olcu ? durakOner(secenek.olcu) : s.durak;
+  const b = secenek.bicim ? BICIM_TANIMLARI[secenek.bicim] : undefined;
+  const olcu = secenek.olcu ?? b?.hece;
+  const kitaHece = olcu ?? s.kitaHece;
+  const nakaratHece = olcu ?? s.nakaratHece;
+  const satir = secenek.satirSayisi ?? (b ? 4 : s.satirSayisi);
+  const durak = secenek.olcu ? durakOner(secenek.olcu) : b ? b.durak : s.durak;
+  const kitaK = b ? { kafiyeDuzeni: b.kita } : {};
+  const nakaratK = b ? { kafiyeDuzeni: b.nakarat } : {};
   return {
     tarz,
+    ...(b ? { bicim: { ad: secenek.bicim!, not: b.not } } : {}),
     bolumler: [
-      { etiket: "Kıta 1", satir, hedefHece: kitaHece, ...(durak ? { durak } : {}) },
-      { etiket: "Nakarat", satir: 4, hedefHece: nakaratHece },
-      { etiket: "Kıta 2", satir, hedefHece: kitaHece, ...(durak ? { durak } : {}) },
-      { etiket: "Nakarat", satir: 4, hedefHece: nakaratHece },
+      { etiket: "Kıta 1", satir, hedefHece: kitaHece, ...(durak ? { durak } : {}), ...kitaK },
+      { etiket: "Nakarat", satir: 4, hedefHece: nakaratHece, ...(b ? { durak } : {}), ...nakaratK },
+      { etiket: "Kıta 2", satir, hedefHece: kitaHece, ...(durak ? { durak } : {}), ...kitaK },
+      { etiket: "Nakarat", satir: 4, hedefHece: nakaratHece, ...(b ? { durak } : {}), ...nakaratK },
     ],
     not: s.not,
     genelKurallar: [
@@ -50,6 +102,7 @@ export function yapiSablonu(tarz: Tarz, secenek: { olcu?: number; satirSayisi?: 
       "Nakarat iki kez aynen tekrar edilir.",
       "Durak yerinde kelime bölünmemeli (ör. 4+4'te 4. heceden sonra kelime bitmeli).",
       "Uzatılacak notalara (satır sonu, nakarat) açık hece daha rahat oturur.",
+      "Kafiye kökte olsun: yalnızca ek tekrarı (gördüm ~ geldim) ya da yalnızca son ünlünün benzemesi zayıf kafiyedir.",
     ],
   };
 }

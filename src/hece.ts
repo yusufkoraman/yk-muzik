@@ -129,19 +129,29 @@ export function bolumEslesme(a: Bolum, b: Bolum, tolerans = 1): string[] {
  * Kelime durağın ortasına düşüyorsa melodide kelime bölünür.
  */
 export function durakKontrol(satir: string, durak: string): { uygun: boolean; bolunenKelime?: string } {
-  const parcalar = durak.split("/")[0].trim().split("+").map((x) => Number(x.trim()));
-  if (parcalar.some((x) => !Number.isFinite(x) || x <= 0)) return { uygun: true };
+  // "6+5 / 4+4+3" gibi alternatifler: satır herhangi birine uyuyorsa uygundur
+  const alternatifler = durak.split("/").map((d) => d.trim().split("+").map((x) => Number(x.trim())));
+  let ilkHata: string | undefined;
+  for (const parcalar of alternatifler) {
+    if (parcalar.some((x) => !Number.isFinite(x) || x <= 0)) return { uygun: true };
+    const bolunen = durakBolunen(satir, parcalar);
+    if (!bolunen) return { uygun: true };
+    ilkHata ??= bolunen;
+  }
+  return { uygun: false, bolunenKelime: ilkHata };
+}
+
+function durakBolunen(satir: string, parcalar: number[]): string | undefined {
   const noktalar: number[] = [];
   let t = 0;
   for (const p of parcalar.slice(0, -1)) noktalar.push((t += p));
-  const kel = kelimeler(satir);
   let toplam = 0;
-  for (const k of kel) {
+  for (const k of kelimeler(satir)) {
     const once = toplam;
     toplam += heceleri(k).length;
     for (const n of noktalar) {
-      if (n > once && n < toplam) return { uygun: false, bolunenKelime: k };
+      if (n > once && n < toplam) return k;
     }
   }
-  return { uygun: true };
+  return undefined;
 }

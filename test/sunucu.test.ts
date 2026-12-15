@@ -39,10 +39,10 @@ const cagir = async (name: string, args: Record<string, unknown>) => {
 };
 
 describe("MCP sunucusu", () => {
-  it("10 aracı ve 2 prompt'u listeler", async () => {
+  it("11 aracı ve 2 prompt'u listeler", async () => {
     const { tools } = await client.listTools();
     expect(tools.map((t) => t.name).sort()).toEqual(
-      ["ahenk_kontrol", "cliche_kontrol", "duygu_haritasi", "duygu_kontrol", "hece_analiz", "kafiye_bul", "kafiye_kontrol", "soz_denetle", "suno_hazirla", "yapi_sablonu"].sort(),
+      ["ahenk_kontrol", "cliche_kontrol", "duygu_haritasi", "duygu_kontrol", "hece_analiz", "imge_oner", "kafiye_bul", "kafiye_kontrol", "soz_denetle", "suno_hazirla", "yapi_sablonu"].sort(),
     );
     const { prompts } = await client.listPrompts();
     expect(prompts.map((p) => p.name).sort()).toEqual(["sarki_yaz", "suno_sound"]);
