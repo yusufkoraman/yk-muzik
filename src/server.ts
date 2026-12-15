@@ -15,6 +15,7 @@ import { yapiSablonu, TARZLAR, BICIMLER } from "./yapi.js";
 import { imgeOner, alanListesi, IMGE_TURLERI } from "./imge.js";
 import { sunoHazirla, sunoVerisi } from "./suno.js";
 import { sozDenetle } from "./denetle.js";
+import { muzikOner, turListesi, yoreVerisi, HAREKETLER } from "./yore.js";
 
 const server = new McpServer({ name: "yk-muzik", version: "0.2.0" });
 
@@ -196,7 +197,7 @@ server.registerTool(
     description:
       "Suno'nun Style kutusuna yapıştırılacak stil metnini, hariç tutulacak stilleri ve [Intro: klarnet taksim] gibi etiketlenmiş sözleri üretir. Türk enstrümanları: klarnet, keman, kanun, yaylılar, bağlama, ud, ney, kaval, darbuka, kemençe, davul zurna. Builds a Suno style prompt and tagged lyrics for Turkish sounds.",
     inputSchema: {
-      tarz: z.string().describe(`Tarz: ${Object.keys(sunoVerisi().tarzlar).join(", ")}`),
+      tarz: z.string().optional().describe(`Tarz: ${Object.keys(sunoVerisi().tarzlar).join(", ")}. halk_turu verilirse varsayılan türkü.`),
       duygu: z.string().optional(),
       enstrumanlar: z.array(z.string()).optional().describe("İlk yazılan ana enstrüman olur / first is the lead"),
       makam: z.string().optional().describe(`Makam: ${Object.keys(sunoVerisi().makamlar).join(", ")}`),
@@ -204,9 +205,29 @@ server.registerTool(
       tempo: z.number().int().min(40).max(200).optional(),
       vokal: z.string().optional().describe("Ör. female vocal, emotional male vocal"),
       soz: SOZ.optional(),
+      halk_turu: z.string().optional().describe(`Halk müziği türü; makam, usul, tempo ve çalgıyı kaynaklı veriden doldurur: ${turListesi().join(", ")}`),
+      yore: z.string().optional().describe("Yöre ya da il (ege, teke, kırşehir, trabzon...)"),
     },
   },
-  async (g) => json(sunoHazirla(g)),
+  async ({ halk_turu, yore, tarz, ...g }) =>
+    json(sunoHazirla({ ...g, tarz: tarz ?? (halk_turu || yore ? "türkü" : "pop"), halkTuru: halk_turu, yore })),
+);
+
+server.registerTool(
+  "muzik_oner",
+  {
+    title: "Makam, usul ve yöre öner / Suggest makam, rhythm and regional style",
+    description:
+      "Sözün duygusuna, hece ölçüsüne ve yöresine göre halk müziği türü (bozlak, maya, zeybek, horon...), makam (dizi), usul, tempo, çalgılar ve bağlama tavrı (şelpe, çırpma, taktırma) önerir; her öneri akademik kaynak künyesiyle gelir. Söz verilirse duygu ve baskın hece sözden çıkarılır. Sonra suno_hazirla'ya halk_turu ile geçir. Suggests Turkish folk genre, makam, usul, instruments and playing style from lyrics, emotion and region, with sources.",
+    inputSchema: {
+      soz: SOZ.optional(),
+      duygu: DUYGU.optional(),
+      yore: z.string().optional().describe(`Yöre ya da il. Yöreler: ${Object.keys(yoreVerisi().yoreler).join(", ")}`),
+      tur: z.string().optional().describe(`Belirli bir türü anlatmak için: ${turListesi().join(", ")}`),
+      hareket: z.enum(HAREKETLER).optional().describe("ağır = uzun hava / ağır hava, oyun = oyun havası"),
+    },
+  },
+  async (g) => json(muzikOner(g)),
 );
 
 server.registerPrompt(

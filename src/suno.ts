@@ -3,8 +3,9 @@
 
 import { jsonOku } from "./veri.js";
 import { sozleriAyristir, kucukHarf, type Bolum } from "./metin.js";
+import { muzikOner, type TurOnerisi } from "./yore.js";
 
-interface SunoVerisi {
+export interface SunoVerisi {
   tarzlar: Record<string, { stil: string; vokal: string; enstrumanlar: string[]; tempo: number; usul: string; makam?: string; durum: string }>;
   enstrumanlar: Record<string, { stil: string; intro?: string; durum: string }>;
   makamlar: Record<string, { stil: string; duygular: string[] }>;
@@ -26,6 +27,10 @@ export interface SunoGirdi {
   tempo?: number;
   vokal?: string;
   soz?: string;
+  /** Halk müziği türü (bozlak, horon, ağır zeybek...): makam, usul, tempo ve çalgıyı yoreler.json'dan doldurur. */
+  halkTuru?: string;
+  /** Yöre ya da il; halkTuru yoksa yörenin duyguya en uygun türü seçilir. */
+  yore?: string;
 }
 
 export interface SunoCikti {
@@ -35,6 +40,7 @@ export interface SunoCikti {
   sozler?: string;
   bilinmeyenler: string[];
   ipuclari: string[];
+  halkMuzigi?: Pick<TurOnerisi, "tur" | "makamlar" | "usul" | "calgilar" | "baglamaTavri" | "kaynaklar">;
 }
 
 // Suno v4.5+ Style kutusu 1000 karaktere kadar alıyor; kısa ve öncelikli tutmak daha iyi sonuç veriyor.
@@ -68,9 +74,35 @@ const SUNO_ETIKET: Record<Bolum["tur"], string> = {
   diger: "Verse",
 };
 
-export function sunoHazirla(g: SunoGirdi): SunoCikti {
+/** halkTuru ya da yöre verildiyse boş alanları halk müziği verisinden doldurur; kullanıcının verdiği değerler korunur. */
+function halkMuzigiUygula(g: SunoGirdi, bilinmeyen: string[]): { g: SunoGirdi; oneri?: TurOnerisi; ekStil: string[] } {
+  if (!g.halkTuru && !g.yore) return { g, ekStil: [] };
+  const sonuc = muzikOner({ tur: g.halkTuru, yore: g.yore, duygu: g.duygu, soz: g.soz }, 1);
+  bilinmeyen.push(...sonuc.bilinmeyenler);
+  const oneri = sonuc.oneriler[0];
+  if (!oneri) return { g, ekStil: [] };
+  const serbest = oneri.usul.startsWith("serbest");
+  const ekStil = [`${oneri.tur} (${oneri.cins})`];
+  if (serbest) ekStil.push("free rhythm, rubato, no drums");
+  if (/şelpe/i.test(oneri.baglamaTavri ?? "")) ekStil.push("fingerstyle bağlama (şelpe)");
+  return {
+    oneri,
+    ekStil,
+    g: {
+      ...g,
+      makam: g.makam ?? oneri.makamlar[0]?.makam,
+      usul: g.usul ?? oneri.sunoUsul,
+      tempo: g.tempo ?? oneri.tempo,
+      enstrumanlar: g.enstrumanlar?.length ? g.enstrumanlar : oneri.calgilar,
+    },
+  };
+}
+
+export function sunoHazirla(girdi: SunoGirdi): SunoCikti {
   const v = sunoVerisi();
   const bilinmeyen: string[] = [];
+  const halk = halkMuzigiUygula(girdi, bilinmeyen);
+  const g = halk.g;
   const tarzAnahtar = anahtarBul(v.tarzlar, g.tarz);
   if (!tarzAnahtar) bilinmeyen.push(`tarz: ${g.tarz}`);
   const tarz = tarzAnahtar ? v.tarzlar[tarzAnahtar] : { stil: g.tarz, vokal: "", enstrumanlar: [], tempo: 0, usul: "" };
@@ -92,14 +124,16 @@ export function sunoHazirla(g: SunoGirdi): SunoCikti {
   const makam = makamAnahtar ? v.makamlar[makamAnahtar].stil : g.makam;
 
   const duyguStil = g.duygu ? v.duyguStil[g.duygu] ?? g.duygu : undefined;
-  const tempo = g.tempo ?? tarz.tempo;
-  const usul = g.usul ?? tarz.usul;
+  const serbest = halk.oneri?.usul.startsWith("serbest") ?? false;
+  const tempo = serbest ? undefined : g.tempo ?? tarz.tempo;
+  const usul = serbest ? undefined : g.usul ?? tarz.usul;
   const vokal = g.vokal ?? tarz.vokal;
   const [ana, ...diger] = enstrumanlar;
 
   const stil = birlestir([
     tarz.stil,
     "sung in Turkish",
+    ...halk.ekStil,
     ana?.stil,
     ...diger.map((e) => e.stil),
     duyguStil,
@@ -147,5 +181,17 @@ export function sunoHazirla(g: SunoGirdi): SunoCikti {
     ...(sozler ? { sozler } : {}),
     bilinmeyenler: bilinmeyen,
     ipuclari: v.ipuclari,
+    ...(halk.oneri
+      ? {
+          halkMuzigi: {
+            tur: halk.oneri.tur,
+            makamlar: halk.oneri.makamlar,
+            usul: halk.oneri.usul,
+            calgilar: halk.oneri.calgilar,
+            ...(halk.oneri.baglamaTavri ? { baglamaTavri: halk.oneri.baglamaTavri } : {}),
+            kaynaklar: halk.oneri.kaynaklar,
+          },
+        }
+      : {}),
   };
 }

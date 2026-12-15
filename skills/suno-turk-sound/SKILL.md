@@ -1,6 +1,6 @@
 ---
 name: suno-turk-sound
-description: Suno'da Türk sound'u (klarnet, keman, kanun, yaylılar, bağlama, ud, ney, makam, usul) için stil metni ve etiketli sözler hazırlarken kullan. yk-muzik MCP'deki suno_hazirla aracıyla birlikte çalışır.
+description: Suno'da Türk sound'u (klarnet, keman, kanun, yaylılar, bağlama, ud, ney, makam, usul, yöre tavrı) için stil metni ve etiketli sözler hazırlarken kullan. yk-muzik MCP'deki muzik_oner ve suno_hazirla araçlarıyla birlikte çalışır.
 ---
 
 # Suno için Türk Sound'u
@@ -31,6 +31,27 @@ Suno'nun herkese açık resmi API'si yok. Bu yüzden çıktı her zaman kullanı
 | Pop | yaylılar | darbuka, kanun | duyguya göre | 4/4, ~100 BPM |
 | Anadolu rock | elektro bağlama | elektro gitar, org | Hüseyni | 4/4, ~110 BPM |
 
+## Halk müziği: makam, usul ve yöre
+
+Söz bir türkü ya da uzun hava havasındaysa önce `muzik_oner` çağır (söz, duygu ya da yöre ile). Önerilen türü `suno_hazirla`'ya `halk_turu` olarak ver; makam, usul, tempo ve çalgı kaynaklı veriden gelir.
+
+Kaynaklardan öne çıkanlar (ayrıntı ve künyeler `data/yoreler.json` içinde):
+
+| Tür | Yöre | Usul | Makam (sık olan önce) | Çalgı / tavır |
+|---|---|---|---|---|
+| Bozlak | Orta Anadolu (Kırşehir), Çukurova | serbest | Kürdi, Muhayyerkürdi, Hicaz, Karcığar | bağlama, bozuk düzen |
+| Maya | Doğu Anadolu | serbest | Hüseyni (%76), Gülizar | bağlama |
+| Barak | Antep, Maraş, Adana | serbest | Hicaz, Saba, Uşşak | trill, ters glissando |
+| Gurbet havası | Teke | serbest | Hüseyni, Gerdaniye, Gülizar, Karcığar | şelpe |
+| Ağır zeybek | Ege | 9/4 (3+2+2+2) | Hüseyni, Segâh, Kürdi, Nikriz | davul zurna, bağlamada çırpma |
+| Teke zeybeği | Teke | 9/8 (9/16 gibi hızlı) | kaynakta yok | şelpe, alt-üst-alt tezene |
+| Horon | Karadeniz | 5, 7, 9 zamanlı | Uşşak | kemençe, tulum |
+| Karşılama | Rumeli | 9/8 | kaynakta yok | mızrapla sıyırma |
+
+- **Ayak makam değildir.** Kerem, Garip gibi ayak adlarını makam yerine kullanma; Suno'ya makam adını yaz.
+- **Uzun havada davul yok.** Serbest ritimli türlerde Style'a "free rhythm, rubato, no drums" yaz, BPM verme.
+- **Duygudan makama kesin kural yok.** Önce yöre ve türe göre seç; duygu ikinci ölçüt.
+
 ## Enstrüman ifadeleri
 
 - **Klarnet:** "Turkish G clarinet lead with expressive glissandos"; girişte "solo Turkish clarinet taksim"
@@ -38,7 +59,8 @@ Suno'nun herkese açık resmi API'si yok. Bu yüzden çıktı her zaman kullanı
 - **Kanun:** "kanun zither with plucked tremolo runs"; girişte "solo kanun taksim, plucked runs"
 - **Yaylılar:** "lush Turkish string section, unison melodies" (arabeskin imza sesi)
 - **Bağlama:** "prominent bağlama saz, plucked"; girişte "bağlama saz solo"
-- **Ud / ney / kaval / kemençe / davul zurna:** `data/suno.json` içinde
+- **Şelpe bağlama:** "fingerstyle bağlama (şelpe), percussive hand strikes, no plectrum"
+- **Ud / ney / kaval / kemençe / tulum / sipsi / davul zurna:** `data/suno.json` içinde
 
 ## Kurallar
 
