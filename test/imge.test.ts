@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { yapiSablonu } from "../src/yapi.js";
 import { satirFigurleri, bolumSezdirme, imgeOner } from "../src/imge.js";
 import { desenKontrol, kafiyeBul, zayifKafiye, satirKafiye } from "../src/kafiye.js";
 import { sozleriAyristir } from "../src/metin.js";
 import { sozDenetle } from "../src/denetle.js";
-import { yapiSablonu } from "../src/yapi.js";
 import { durakKontrol } from "../src/hece.js";
 
 const DUZ = `[Kıta 1]
@@ -98,5 +98,16 @@ describe("soz_denetle imge ve sezdirme", () => {
     const imgeli = sozDenetle({ soz: IMGELI, anaDuygu: "gurbet", bicim: "koşma" });
     expect(imgeli.bulgular.filter((b) => b.alan === "imge" || b.alan === "sezdirme" || b.alan === "biçim")).toEqual([]);
     expect(imgeli.bicim?.every((b) => b.uyuyor)).toBe(true);
+  });
+});
+
+describe("tarz söz rehberi", () => {
+  it("pop, türkü ve arabesk rehberle gelir", () => {
+    for (const t of ["pop", "türkü", "arabesk"] as const) {
+      const y = yapiSablonu(t);
+      expect(y.rehber?.referans, t).toBeTruthy();
+      expect(y.rehber?.onerilenBicim, t).toBeTruthy();
+    }
+    expect(yapiSablonu("rock").rehber).toBeUndefined();
   });
 });

@@ -31,15 +31,23 @@ Kullanıcı "sen karar ver" derse makul bir seçim yap ve yaz.
 
 ## Akış (yk-muzik MCP bağlıysa)
 
-1. **Biçimi seç:** `yapi_sablonu` (tarz + bicim) çağır. Biçimler: koşma (11'li, kıta abab/xaxa, nakarat aaxa), mani (7'li, aaxa), semai (8'li, abab), türkü (8'li, aaab + bağlama). Pop ve rock'ta da bir biçim seç; hece ve kafiye düzeni şarkıya omurga verir.
+1. **Biçimi ve tarz rehberini al:** `yapi_sablonu` (tarz + bicim) çağır. pop, türkü ve arabeskte dönen `rehber` alanındaki dil, hitap, tema, imge alanları ve kaçınılacaklara uy; biçim verilmediyse `rehber.onerilenBicim`'i kullan. Biçimler: koşma (11'li, kıta abab/xaxa, nakarat aaxa), mani (7'li, aaxa), semai (8'li, abab), türkü (8'li, aaab + bağlama). Pop ve rock'ta da bir biçim seç; hece ve kafiye düzeni şarkıya omurga verir.
 2. **Duyguyu ve imgeyi planla:** `duygu_haritasi` ve `imge_oner` (duygu, konu) çağır. Şarkı için TEK bir ana imge alanı seç (ev, kuş, yol, mevsim…). Her bölüm için bir imge, nakarat için bir kinaye ya da deyim belirle. `kacinilacakKelimeler` listesini not al.
 3. **Kafiyeyi planla:** Nakaratın kafiye kelimelerini önce bul: `kafiye_bul` aracına seçtiğin imge alanını (`alan`) ver. Kafiye kelimeleri şarkının dünyasından gelirse anlamı bozmaz.
 4. **Yaz:** Aşağıdaki kurallarla ilk taslağı yaz.
 5. **Denetle:** `soz_denetle` çağır (soz, bicim, ana_duygu; gerekirse tarz, olcu).
 6. **Düzelt:** Yalnızca işaretli satırları değiştir. Öncelik sırası: sezdirme > imge > biçim/kafiye > hece > ahenk. En fazla 3 tur. Bir bulgu bilinçli bir tercihse bırak ve nedenini notta söyle.
-7. **Suno'ya hazırla (istenirse):** `suno_hazirla` çağır; enstrüman ve makam için `suno-turk-sound` skill'ine bak.
+7. **Suno'ya hazırla (istenirse):** `suno_hazirla` çağır (aynı tarzla); Arap sound'una kaymaması için `suno-turk-sound` skill'ine bak.
 
 MCP bağlı değilse aynı adımları kendin uygula: biçimi seç, heceleri say, kafiye düzenini çıkar, her bölümdeki imgeyi ve duyguyu yaz ve kontrol et.
+
+## Tarza göre söz (referans analizi)
+
+Ayrıntı: `docs/referans-analizi.md`. Sözleri KOPYALAMA; yalnızca dil, ton ve kurguyu referans al.
+
+- **Pop (Serdar Ortaç çizgisi):** Bugünün konuşma dili, kısa ve sert cümleler, 7-8 hece. Hitap hep "sen". Gündelik bir eşya ya da deyim (poşet, kara kedi) başlık olur ve şarkının mecazını taşır; nakarat bu tek kelimeyi en az iki kez tekrarlar. Ton: sitemli ama dik, "sen kaybettin". Kader, felek, gönül, yâr gibi arabesk ve türkü kelimeleri kullanma.
+- **Türkü (Neşet Ertaş çizgisi):** Yalın Anadolu Türkçesi, ağız özellikleri serbest. Yâre, gönüle, dünyaya seslen; aman, of, neredesin gibi nida ve sorular. Doğa imgeleri: dağ, yol, ceylan, turna, gül, ırmak. 8'li ya da 11'li hece, aaab ya da aaaa ve güçlü redif; nakarat yerine iki satırlık bağlama. Şehir eşyası (telefon, mesaj, otobüs) ve psikoloji kelimeleri yok. Az söyle, açıklama yapma.
+- **Arabesk (Hakan Altun çizgisi):** Başlık bir duygu cümlesi ve nakaratın ilk satırı ("ağlama yüreğim" türünden). 10-12 hece, uzatılarak söylenen satırlar, satır sonları açık hece ve -sin, -dim redifleri. Hasret, bekleyiş, sadakat; sitem var ama yaralı. Kişi kendi yüreğine ve kadere de seslenir. Büyük sözleri somut bir sahneye bağla (gece, kapı, yağmur, masa). Argo yok.
 
 ## Söyleme, sezdir
 

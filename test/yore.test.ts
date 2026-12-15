@@ -85,9 +85,10 @@ describe("muzikOner", () => {
 });
 
 describe("suno_hazirla + halk müziği", () => {
-  it("bozlak: Kürdi makam, serbest ritim, BPM ve usul yok", () => {
+  it("bozlak: serbest ritim, BPM ve usul yok; makam stile değil bilgiye girer", () => {
     const s = sunoHazirla({ tarz: "türkü", halkTuru: "bozlak" });
-    expect(s.stil).toMatch(/Kürdi makam/);
+    expect(s.stil).not.toMatch(/makam/);
+    expect(s.halkMuzigi?.makamlar[0].makam).toBe("kürdi");
     expect(s.stil).toMatch(/free rhythm/);
     expect(s.stil).not.toMatch(/BPM|9\/8/);
     expect(s.halkMuzigi?.tur).toBe("bozlak");
@@ -102,9 +103,38 @@ describe("suno_hazirla + halk müziği", () => {
     expect(s.stil).toMatch(/kemençe/);
     expect(s.stil).toMatch(/7\/8/);
   });
-  it("halk müziği verilmeyince eski davranış aynı", () => {
+  it("halk müziği verilmeyince halkMuzigi yok", () => {
     const s = sunoHazirla({ tarz: "arabesk" });
     expect(s.halkMuzigi).toBeUndefined();
+  });
+});
+
+describe("hazır tarzlar: pop, türkü, arabesk", () => {
+  const RISK = /middle eastern|arabic|oriental|belly|augmented|melism|darbuka|kanun|qanun|oud|makam/i;
+  for (const tarz of ["pop", "türkü", "arabesk"]) {
+    it(`${tarz}: Arap sound'una kaydıran ifade yok, kısa, sanatçı adı yok`, () => {
+      const s = sunoHazirla({ tarz, duygu: "ayrılık" });
+      expect(s.stil).not.toMatch(RISK);
+      for (const a of s.alternatifler) expect(a.stil).not.toMatch(RISK);
+      expect(s.stil).toMatch(/sung in Turkish/);
+      expect(s.stil.length).toBeLessThanOrEqual(300);
+      expect(s.uyarilar).toEqual([]);
+      expect(s.referans).toBeTruthy();
+      expect(s.stil).not.toContain(s.referans!.split(":")[0]);
+      expect(s.haricTut).toMatch(/Arabic/);
+      expect(s.haricTut).toMatch(/darbuka/);
+    });
+  }
+  it("türkü: davul yok, bağlama önde, BPM yok", () => {
+    const s = sunoHazirla({ tarz: "türkü", soz: "[Kıta 1]\na\n\n[Nakarat]\nb" });
+    expect(s.stil).toMatch(/no drums/);
+    expect(s.stil).toMatch(/bağlama/);
+    expect(s.stil).not.toMatch(/BPM/);
+    expect(s.sozler).toContain("[Intro: solo bağlama, free rhythm]");
+  });
+  it("kullanıcı riskli bir şey isterse uyarır", () => {
+    const s = sunoHazirla({ tarz: "arabesk", makam: "hicaz", enstrumanlar: ["kanun"] });
     expect(s.stil).toMatch(/Hicaz/);
+    expect(s.uyarilar.length).toBeGreaterThan(0);
   });
 });
