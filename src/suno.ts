@@ -6,12 +6,32 @@ import { sozleriAyristir, kucukHarf, type Bolum } from "./metin.js";
 import { muzikOner, type TurOnerisi } from "./yore.js";
 
 export interface SunoVerisi {
-  tarzlar: Record<string, { stil: string; vokal: string; enstrumanlar: string[]; tempo: number; usul: string; makam?: string; durum: string }>;
+  tarzlar: Record<string, TarzKaydi>;
   enstrumanlar: Record<string, { stil: string; intro?: string; durum: string }>;
   makamlar: Record<string, { stil: string; duygular: string[] }>;
   duyguStil: Record<string, string>;
   haricTut: string;
+  /** Suno'yu Arap sound'una kaydırdığı görülen ifadeler (küçük harf). */
+  araplasmaRiski: string[];
   ipuclari: string[];
+}
+
+export interface TarzKaydi {
+  stil: string;
+  /** Dönem ve prodüksiyon tarifi (hazır tarzlarda). */
+  ses?: string;
+  vokal: string;
+  enstrumanlar: string[];
+  /** 0 = BPM yazma. */
+  tempo: number;
+  usul: string;
+  /** Bu tarza özel, genel listeye eklenen Exclude Styles. */
+  haricTut?: string;
+  /** Sözlerdeki [Intro], [Instrumental Break] ve [Outro] etiketleri. */
+  etiketler?: { intro?: string; ara?: string; cikis?: string };
+  /** Analizi yapılan referans sanatçı (stil metnine girmez). */
+  referans?: string;
+  durum: string;
 }
 
 export function sunoVerisi(): SunoVerisi {
@@ -39,12 +59,16 @@ export interface SunoCikti {
   haricTut: string;
   sozler?: string;
   bilinmeyenler: string[];
+  /** Stil metninde Suno'yu Arap sound'una kaydırabilecek ifadeler. */
+  uyarilar: string[];
   ipuclari: string[];
+  /** Tarzın dayandığı referans sanatçı; Suno'ya yazılmaz. */
+  referans?: string;
   halkMuzigi?: Pick<TurOnerisi, "tur" | "makamlar" | "usul" | "calgilar" | "baglamaTavri" | "kaynaklar">;
 }
 
 // Suno v4.5+ Style kutusu 1000 karaktere kadar alıyor; kısa ve öncelikli tutmak daha iyi sonuç veriyor.
-const STIL_SINIRI = 400;
+const STIL_SINIRI = 300;
 
 function anahtarBul<T>(sozluk: Record<string, T>, ad: string): string | undefined {
   const a = kucukHarf(ad.trim());
@@ -90,7 +114,6 @@ function halkMuzigiUygula(g: SunoGirdi, bilinmeyen: string[]): { g: SunoGirdi; o
     ekStil,
     g: {
       ...g,
-      makam: g.makam ?? oneri.makamlar[0]?.makam,
       usul: g.usul ?? oneri.sunoUsul,
       tempo: g.tempo ?? oneri.tempo,
       enstrumanlar: g.enstrumanlar?.length ? g.enstrumanlar : oneri.calgilar,
@@ -105,56 +128,61 @@ export function sunoHazirla(girdi: SunoGirdi): SunoCikti {
   const g = halk.g;
   const tarzAnahtar = anahtarBul(v.tarzlar, g.tarz);
   if (!tarzAnahtar) bilinmeyen.push(`tarz: ${g.tarz}`);
-  const tarz = tarzAnahtar ? v.tarzlar[tarzAnahtar] : { stil: g.tarz, vokal: "", enstrumanlar: [], tempo: 0, usul: "" };
+  const tarz: TarzKaydi = tarzAnahtar ? v.tarzlar[tarzAnahtar] : { stil: g.tarz, vokal: "", enstrumanlar: [], tempo: 0, usul: "", durum: "" };
 
   const enstAdlari = g.enstrumanlar?.length ? g.enstrumanlar : tarz.enstrumanlar;
   const enstrumanlar = enstAdlari.map((e) => {
     const k = anahtarBul(v.enstrumanlar, e);
     if (!k) bilinmeyen.push(`enstrüman: ${e}`);
-    return k ? { ad: k, ...v.enstrumanlar[k] } : { ad: e, stil: e };
+    return k ? { ad: k, ...v.enstrumanlar[k], stil: v.enstrumanlar[k].stil.replace(/\s*\(.*\)$/, "") } : { ad: e, stil: e };
   });
 
-  let makamAnahtar = g.makam ? anahtarBul(v.makamlar, g.makam) : undefined;
+  // Makam yalnızca kullanıcı isterse stile girer: Suno makam adlarını Arap makamlarıyla karıştırıyor.
+  const makamAnahtar = g.makam ? anahtarBul(v.makamlar, g.makam) : undefined;
   if (g.makam && !makamAnahtar) bilinmeyen.push(`makam: ${g.makam}`);
-  // Öncelik: kullanıcının makamı > tarzın karakteristik makamı > duyguya uygun makam
-  if (!g.makam && "makam" in tarz && tarz.makam) makamAnahtar = tarz.makam;
-  if (!makamAnahtar && !g.makam && g.duygu) {
-    makamAnahtar = Object.keys(v.makamlar).find((m) => v.makamlar[m].duygular.includes(g.duygu!));
-  }
   const makam = makamAnahtar ? v.makamlar[makamAnahtar].stil : g.makam;
 
   const duyguStil = g.duygu ? v.duyguStil[g.duygu] ?? g.duygu : undefined;
   const serbest = halk.oneri?.usul.startsWith("serbest") ?? false;
-  const tempo = serbest ? undefined : g.tempo ?? tarz.tempo;
-  const usul = serbest ? undefined : g.usul ?? tarz.usul;
+  const tempo = serbest ? undefined : g.tempo ?? (tarz.tempo || undefined);
+  const usul = serbest ? undefined : g.usul ?? (tarz.usul || undefined);
   const vokal = g.vokal ?? tarz.vokal;
   const [ana, ...diger] = enstrumanlar;
+  const turkce = /sung in Turkish/i.test(tarz.stil) ? undefined : "sung in Turkish";
+  // Halk müziği türü verildiyse tarzın kendi ses tarifi (abdal tavrı vb.) yerine türün tarifi geçer.
+  const ses = halk.oneri ? undefined : tarz.ses || undefined;
 
   const stil = birlestir([
     tarz.stil,
-    "sung in Turkish",
+    turkce,
+    ses,
     ...halk.ekStil,
     ana?.stil,
     ...diger.map((e) => e.stil),
     duyguStil,
     makam,
     vokal,
-    usul ? `${usul}` : undefined,
+    usul,
     tempo ? `${tempo} BPM` : undefined,
   ]);
 
   const alternatifler = [
-    { ad: "sade (az enstrüman, vokal önde)", stil: birlestir([tarz.stil, "sung in Turkish", ana?.stil, duyguStil, "intimate, minimal arrangement", vokal]) },
+    { ad: "sade (az enstrüman, vokal önde)", stil: birlestir([tarz.stil, turkce, ana?.stil, duyguStil, "intimate, minimal arrangement", vokal]) },
     {
-      ad: "zengin (orkestral)",
-      stil: birlestir([tarz.stil, "sung in Turkish", "lush Turkish string section", ...enstrumanlar.map((e) => e.stil), makam, duyguStil, tempo ? `${tempo} BPM` : undefined]),
+      ad: "zengin (dolu düzenleme)",
+      stil: birlestir([tarz.stil, turkce, ses, ...enstrumanlar.map((e) => e.stil), duyguStil, "fuller arrangement", vokal, tempo ? `${tempo} BPM` : undefined]),
     },
   ];
+
+  const kucuk = stil.toLocaleLowerCase("tr");
+  const uyarilar = v.araplasmaRiski
+    .filter((r) => kucuk.includes(r))
+    .map((r) => `"${r.trim()}" Suno'yu Arap sound'una kaydırabilir; sonuç Arap gibi gelirse önce bunu çıkar.`);
 
   let sozler: string | undefined;
   if (g.soz) {
     const bolumler = sozleriAyristir(g.soz);
-    const intro = ana && "intro" in ana && ana.intro ? ana.intro : ana?.stil;
+    const intro = tarz.etiketler?.intro ?? (ana && "intro" in ana && ana.intro ? ana.intro : ana?.stil);
     const parcalar: string[] = [];
     if (intro) parcalar.push(`[Intro: ${intro}]`);
     const sayac: Record<string, number> = {};
@@ -167,20 +195,22 @@ export function sunoHazirla(girdi: SunoGirdi): SunoCikti {
       parcalar.push(`[${etiket}]\n${b.satirlar.join("\n")}`);
       // İlk nakarattan sonra enstrümantal ara: Türk sound'unun öne çıktığı yer
       if (b.tur === "nakarat" && i < bolumler.length - 1 && !parcalar.some((p) => p.startsWith("[Instrumental"))) {
-        parcalar.push(`[Instrumental Break: ${(diger[0] ?? ana)?.stil ?? "instrumental"}]`);
+        parcalar.push(`[Instrumental Break: ${tarz.etiketler?.ara ?? (diger[0] ?? ana)?.stil ?? "instrumental"}]`);
       }
     });
-    parcalar.push(`[Outro: ${ana?.stil ?? "instrumental"}, fade out]`, "[End]");
+    parcalar.push(`[Outro: ${tarz.etiketler?.cikis ?? `${ana?.stil ?? "instrumental"}, fade out`}]`, "[End]");
     sozler = parcalar.join("\n\n");
   }
 
   return {
     stil,
     alternatifler,
-    haricTut: v.haricTut,
+    haricTut: tarz.haricTut ? `${v.haricTut}, ${tarz.haricTut}` : v.haricTut,
     ...(sozler ? { sozler } : {}),
     bilinmeyenler: bilinmeyen,
+    uyarilar,
     ipuclari: v.ipuclari,
+    ...(tarz.referans ? { referans: tarz.referans } : {}),
     ...(halk.oneri
       ? {
           halkMuzigi: {

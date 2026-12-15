@@ -66,7 +66,7 @@ describe("MCP sunucusu", () => {
     expect(r.stil).toContain("clarinet");
     expect(r.stil.length).toBeLessThanOrEqual(400);
     expect(r.stil).toContain("kanun");
-    expect(r.stil).toContain("Hicaz");
+    expect(r.uyarilar.join(" ")).toMatch(/kanun/);
     expect(r.sozler).toContain("[Intro: solo Turkish clarinet taksim]");
     expect(r.sozler).toContain("[Chorus]");
     console.log(r.stil + "\n" + r.alternatifler.map((a: {stil:string}) => a.stil).join("\n") + "\n" + r.sozler.slice(0, 300));

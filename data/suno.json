@@ -1,56 +1,372 @@
 {
-  "aciklama": "Suno için Türk sound'u sözlüğü. 'stil' alanları Suno'nun Style kutusuna giden İngilizce ifadelerdir (Suno İngilizce etiketleri daha iyi anlıyor). 'durum': 'öneri' = topluluk kaynaklarından, henüz bizim denememiz yok; 'denendi' = gerçek denemede iyi sonuç verdi. Denedikçe güncelle.",
+  "aciklama": "Suno için Türk sound'u sözlüğü. 'stil' alanları Suno'nun Style kutusuna giden İngilizce ifadelerdir. pop, türkü ve arabesk hazır tarzlardır: referans sanatçı analizine dayanır (docs/referans-analizi.md) ve Arap sound'una kaydıran ifadeleri (Middle Eastern, darbuka, kanun, melismatic, makam tarifleri) kullanmaz. 'durum': 'öneri' = henüz denenmedi; 'denendi' = gerçek denemede iyi sonuç verdi. Denedikçe güncelle.",
   "tarzlar": {
-    "pop": { "stil": "Turkish pop", "vokal": "warm male vocal", "enstrumanlar": ["yaylılar", "darbuka", "kanun"], "tempo": 100, "usul": "4/4", "durum": "öneri" },
-    "arabesk": { "stil": "Turkish arabesque, dramatic", "vokal": "emotional male vocal with melismatic phrasing", "enstrumanlar": ["yaylılar", "keman", "bağlama", "darbuka"], "tempo": 76, "usul": "4/4 ağır", "makam": "hicaz", "durum": "öneri" },
-    "türkü": { "stil": "Turkish folk (türkü), Anatolian", "vokal": "raw folk vocal", "enstrumanlar": ["bağlama", "kaval"], "tempo": 90, "usul": "aksak 9/8", "makam": "hüseyni", "durum": "öneri" },
-    "fantezi": { "stil": "Turkish fantezi, 80s Turkish pop-folk", "vokal": "emotional male vocal", "enstrumanlar": ["bağlama", "yaylılar", "darbuka", "klarnet"], "tempo": 96, "usul": "4/4", "makam": "uşşak", "durum": "öneri" },
-    "sanat": { "stil": "Turkish classical art song (şarkı), fasıl ensemble", "vokal": "refined vocal with ornaments", "enstrumanlar": ["kanun", "ud", "ney", "keman"], "tempo": 70, "usul": "aksak semai 10/8", "makam": "nihavend", "durum": "öneri" },
-    "roman": { "stil": "Turkish Roman havası, Romani dance music", "vokal": "energetic vocal", "enstrumanlar": ["klarnet", "darbuka", "keman", "kanun"], "tempo": 120, "usul": "9/8 Roman havası (2+2+2+3)", "makam": "hicaz", "durum": "öneri" },
-    "rock": { "stil": "Turkish rock", "vokal": "gritty male vocal", "enstrumanlar": ["elektro gitar", "bağlama"], "tempo": 120, "usul": "4/4", "durum": "öneri" },
-    "anadolu rock": { "stil": "Anatolian rock, 70s psychedelic, fuzz guitar meets saz", "vokal": "soulful male vocal", "enstrumanlar": ["elektro bağlama", "elektro gitar", "org"], "tempo": 110, "usul": "4/4", "makam": "hüseyni", "durum": "öneri" },
-    "rap": { "stil": "Turkish rap, boom bap", "vokal": "Turkish rap flow", "enstrumanlar": ["bağlama örneği", "davul makinesi"], "tempo": 90, "usul": "4/4", "durum": "öneri" }
+    "pop": {
+      "stil": "2000s Turkish pop",
+      "ses": "minor-key dance pop",
+      "enstrumanlar": [
+        "synth yaylı hook",
+        "pop davul"
+      ],
+      "vokal": "confident male pop vocal, catchy repetitive chorus",
+      "tempo": 118,
+      "usul": "4/4",
+      "haricTut": "oud, darbuka, qanun",
+      "etiketler": {
+        "intro": "synth and string hook",
+        "ara": "synth and string hook, punchy drums",
+        "cikis": "synth and string hook"
+      },
+      "referans": "Serdar Ortaç",
+      "durum": "öneri"
+    },
+    "türkü": {
+      "stil": "Anatolian folk, türkü",
+      "ses": "Central Anatolian abdal style, sparse acoustic recording, no drums",
+      "enstrumanlar": [
+        "bağlama"
+      ],
+      "vokal": "raw high male folk vocal",
+      "tempo": 0,
+      "usul": "free-rhythm intro then steady folk groove",
+      "haricTut": "oud, darbuka, qanun, drum kit, synth, orchestra",
+      "etiketler": {
+        "intro": "solo bağlama, free rhythm",
+        "ara": "solo bağlama",
+        "cikis": "solo bağlama, slowing down"
+      },
+      "referans": "Neşet Ertaş",
+      "durum": "öneri"
+    },
+    "arabesk": {
+      "stil": "Turkish arabesk ballad, 2000s fantezi",
+      "ses": "",
+      "enstrumanlar": [
+        "yaylı orkestra",
+        "piyano",
+        "keman"
+      ],
+      "vokal": "powerful emotional male vocal",
+      "tempo": 76,
+      "usul": "slow 4/4",
+      "haricTut": "oud, darbuka, qanun",
+      "etiketler": {
+        "intro": "big Turkish string orchestra, piano",
+        "ara": "solo violin over string orchestra",
+        "cikis": "string orchestra, piano, fade out"
+      },
+      "referans": "Hakan Altun",
+      "durum": "öneri"
+    },
+    "fantezi": {
+      "stil": "Turkish fantezi, 80s Turkish pop-folk",
+      "vokal": "emotional male vocal",
+      "enstrumanlar": [
+        "bağlama",
+        "yaylılar",
+        "klarnet"
+      ],
+      "tempo": 96,
+      "usul": "4/4",
+      "durum": "öneri"
+    },
+    "sanat": {
+      "stil": "Turkish classical art song (şarkı), fasıl ensemble",
+      "vokal": "refined vocal with ornaments",
+      "enstrumanlar": [
+        "kanun",
+        "ud",
+        "ney",
+        "keman"
+      ],
+      "tempo": 70,
+      "usul": "aksak semai 10/8",
+      "durum": "öneri"
+    },
+    "roman": {
+      "stil": "Turkish Roman havası, Romani dance music",
+      "vokal": "energetic vocal",
+      "enstrumanlar": [
+        "klarnet",
+        "keman"
+      ],
+      "tempo": 120,
+      "usul": "9/8 Roman havası (2+2+2+3)",
+      "durum": "öneri"
+    },
+    "rock": {
+      "stil": "Turkish rock",
+      "vokal": "gritty male vocal",
+      "enstrumanlar": [
+        "elektro gitar",
+        "bağlama"
+      ],
+      "tempo": 120,
+      "usul": "4/4",
+      "durum": "öneri"
+    },
+    "anadolu rock": {
+      "stil": "Anatolian rock, 70s psychedelic, fuzz guitar meets saz",
+      "vokal": "soulful male vocal",
+      "enstrumanlar": [
+        "elektro bağlama",
+        "elektro gitar",
+        "org"
+      ],
+      "tempo": 110,
+      "usul": "4/4",
+      "durum": "öneri"
+    },
+    "rap": {
+      "stil": "Turkish rap, boom bap",
+      "vokal": "Turkish rap flow",
+      "enstrumanlar": [
+        "bağlama örneği",
+        "davul makinesi"
+      ],
+      "tempo": 90,
+      "usul": "4/4",
+      "durum": "öneri"
+    }
   },
   "enstrumanlar": {
-    "klarnet": { "stil": "Turkish G clarinet lead with expressive glissandos", "intro": "solo Turkish clarinet taksim", "durum": "öneri" },
-    "keman": { "stil": "Turkish violin with slides and ornaments", "intro": "emotional solo violin taksim", "durum": "öneri" },
-    "kanun": { "stil": "kanun zither with plucked tremolo runs", "intro": "solo kanun taksim, plucked runs", "durum": "öneri" },
-    "yaylılar": { "stil": "lush Turkish string section, unison melodies", "intro": "sweeping string section unison", "durum": "öneri" },
-    "bağlama": { "stil": "prominent bağlama saz, plucked", "intro": "bağlama saz solo", "durum": "öneri" },
-    "elektro bağlama": { "stil": "electric bağlama saz with fuzz", "intro": "electric saz riff", "durum": "öneri" },
-    "ud": { "stil": "oud", "intro": "solo oud taksim", "durum": "öneri" },
-    "ney": { "stil": "breathy ney flute", "intro": "solo ney, breathy and slow", "durum": "öneri" },
-    "kaval": { "stil": "kaval shepherd flute", "intro": "solo kaval", "durum": "öneri" },
-    "darbuka": { "stil": "darbuka percussion", "durum": "öneri" },
-    "davul zurna": { "stil": "davul and zurna", "intro": "zurna call over davul", "durum": "öneri" },
-    "kemençe": { "stil": "Black Sea kemençe, fast", "intro": "kemençe solo", "durum": "öneri" },
-    "elektro gitar": { "stil": "electric guitar", "durum": "öneri" },
-    "org": { "stil": "vintage organ", "durum": "öneri" },
-    "bağlama örneği": { "stil": "sampled bağlama loop", "durum": "öneri" },
-    "davul makinesi": { "stil": "hard drums", "durum": "öneri" },
-    "tulum": { "stil": "Black Sea tulum bagpipe, droning and fast", "intro": "tulum solo", "durum": "öneri" },
-    "sipsi": { "stil": "sipsi reed pipe, shrill and dancing", "intro": "sipsi solo", "durum": "öneri" },
-    "şelpe bağlama": { "stil": "fingerstyle bağlama (şelpe), percussive hand strikes, no plectrum", "intro": "solo şelpe bağlama, finger-tapped", "durum": "öneri" }
+    "klarnet": {
+      "stil": "Turkish G clarinet lead with expressive glissandos",
+      "intro": "solo Turkish clarinet taksim",
+      "durum": "öneri"
+    },
+    "keman": {
+      "stil": "solo violin answers",
+      "intro": "solo violin",
+      "durum": "öneri"
+    },
+    "kanun": {
+      "stil": "kanun zither with plucked tremolo runs",
+      "intro": "solo kanun taksim, plucked runs",
+      "durum": "öneri"
+    },
+    "yaylılar": {
+      "stil": "Turkish string section",
+      "intro": "string section",
+      "durum": "öneri"
+    },
+    "bağlama": {
+      "stil": "bağlama saz lead, plucked",
+      "intro": "solo bağlama",
+      "durum": "öneri"
+    },
+    "elektro bağlama": {
+      "stil": "electric bağlama saz with fuzz",
+      "intro": "electric saz riff",
+      "durum": "öneri"
+    },
+    "ud": {
+      "stil": "oud",
+      "intro": "solo oud taksim",
+      "durum": "öneri"
+    },
+    "ney": {
+      "stil": "breathy ney flute",
+      "intro": "solo ney, breathy and slow",
+      "durum": "öneri"
+    },
+    "kaval": {
+      "stil": "kaval shepherd flute",
+      "intro": "solo kaval",
+      "durum": "öneri"
+    },
+    "darbuka": {
+      "stil": "darbuka percussion (Suno'da Arap sound'una kaydırabilir)",
+      "durum": "öneri"
+    },
+    "davul zurna": {
+      "stil": "davul and zurna",
+      "intro": "zurna call over davul",
+      "durum": "öneri"
+    },
+    "kemençe": {
+      "stil": "Black Sea kemençe, fast",
+      "intro": "kemençe solo",
+      "durum": "öneri"
+    },
+    "elektro gitar": {
+      "stil": "electric guitar",
+      "durum": "öneri"
+    },
+    "org": {
+      "stil": "vintage organ",
+      "durum": "öneri"
+    },
+    "bağlama örneği": {
+      "stil": "sampled bağlama loop",
+      "durum": "öneri"
+    },
+    "davul makinesi": {
+      "stil": "hard drums",
+      "durum": "öneri"
+    },
+    "tulum": {
+      "stil": "Black Sea tulum bagpipe, droning and fast",
+      "intro": "tulum solo",
+      "durum": "öneri"
+    },
+    "sipsi": {
+      "stil": "sipsi reed pipe, shrill and dancing",
+      "intro": "sipsi solo",
+      "durum": "öneri"
+    },
+    "şelpe bağlama": {
+      "stil": "fingerstyle bağlama (şelpe), percussive hand strikes, no plectrum",
+      "intro": "solo şelpe bağlama, finger-tapped",
+      "durum": "öneri"
+    },
+    "yaylı orkestra": {
+      "stil": "big Turkish string orchestra",
+      "intro": "big Turkish string orchestra",
+      "durum": "öneri"
+    },
+    "piyano": {
+      "stil": "piano",
+      "intro": "solo piano",
+      "durum": "öneri"
+    },
+    "synth yaylı hook": {
+      "stil": "synth and string hook",
+      "intro": "synth and string hook",
+      "durum": "öneri"
+    },
+    "pop davul": {
+      "stil": "punchy drums",
+      "durum": "öneri"
+    },
+    "akustik gitar": {
+      "stil": "acoustic guitar",
+      "intro": "acoustic guitar",
+      "durum": "öneri"
+    }
   },
   "makamlar": {
-    "hicaz": { "stil": "Hicaz makam melody (augmented second), longing", "duygular": ["özlem", "ayrılık", "gurbet", "sitem"] },
-    "nihavend": { "stil": "Nihavend makam, melancholic minor", "duygular": ["yalnızlık", "nostalji", "kabulleniş"] },
-    "kürdi": { "stil": "Kürdi makam, dark and intimate", "duygular": ["aşk", "yalnızlık"] },
-    "uşşak": { "stil": "Uşşak makam, folk-like and tender", "duygular": ["aşk", "özlem"] },
-    "hüseyni": { "stil": "Hüseyni makam, Anatolian folk feel", "duygular": ["gurbet", "isyan"] },
-    "rast": { "stil": "Rast makam, bright and grounded", "duygular": ["umut", "coşku"] },
-    "saba": { "stil": "Saba makam, deeply sorrowful", "duygular": ["ayrılık", "yalnızlık"] },
-    "hüzzam": { "stil": "Hüzzam makam, bittersweet", "duygular": ["nostalji", "özlem"] },
-    "muhayyerkürdi": { "stil": "Muhayyerkürdi makam, high-pitched lament descending to a dark Kürdi finish", "duygular": ["ayrılık", "yalnızlık"] },
-    "acemkürdi": { "stil": "Acemkürdi makam, dark and intimate", "duygular": ["yalnızlık"] },
-    "karcığar": { "stil": "Karcığar makam, restless and bittersweet", "duygular": ["sitem"] },
-    "segâh": { "stil": "Segâh makam, mystical and grave", "duygular": ["kabulleniş"] },
-    "nikriz": { "stil": "Nikriz makam, proud and bittersweet", "duygular": ["isyan"] },
-    "gülizar": { "stil": "Gülizar makam, tender Anatolian folk mode", "duygular": ["özlem"] },
-    "gerdaniye": { "stil": "Gerdaniye makam, high and open Anatolian folk mode", "duygular": ["özlem"] },
-    "muhayyer": { "stil": "Muhayyer makam, high-register Anatolian lament", "duygular": ["ayrılık"] },
-    "mahur": { "stil": "Mahur makam, bright and stately", "duygular": ["umut", "coşku"] },
-    "acemaşiran": { "stil": "Acemaşiran makam, warm and stately", "duygular": ["kabulleniş"] }
+    "hicaz": {
+      "stil": "Hicaz makam, longing",
+      "duygular": [
+        "özlem",
+        "ayrılık",
+        "gurbet",
+        "sitem"
+      ]
+    },
+    "nihavend": {
+      "stil": "Nihavend makam, melancholic minor",
+      "duygular": [
+        "yalnızlık",
+        "nostalji",
+        "kabulleniş"
+      ]
+    },
+    "kürdi": {
+      "stil": "Kürdi makam, dark and intimate",
+      "duygular": [
+        "aşk",
+        "yalnızlık"
+      ]
+    },
+    "uşşak": {
+      "stil": "Uşşak makam, folk-like and tender",
+      "duygular": [
+        "aşk",
+        "özlem"
+      ]
+    },
+    "hüseyni": {
+      "stil": "Hüseyni makam, Anatolian folk feel",
+      "duygular": [
+        "gurbet",
+        "isyan"
+      ]
+    },
+    "rast": {
+      "stil": "Rast makam, bright and grounded",
+      "duygular": [
+        "umut",
+        "coşku"
+      ]
+    },
+    "saba": {
+      "stil": "Saba makam, deeply sorrowful",
+      "duygular": [
+        "ayrılık",
+        "yalnızlık"
+      ]
+    },
+    "hüzzam": {
+      "stil": "Hüzzam makam, bittersweet",
+      "duygular": [
+        "nostalji",
+        "özlem"
+      ]
+    },
+    "muhayyerkürdi": {
+      "stil": "Muhayyerkürdi makam, high-pitched lament descending to a dark Kürdi finish",
+      "duygular": [
+        "ayrılık",
+        "yalnızlık"
+      ]
+    },
+    "acemkürdi": {
+      "stil": "Acemkürdi makam, dark and intimate",
+      "duygular": [
+        "yalnızlık"
+      ]
+    },
+    "karcığar": {
+      "stil": "Karcığar makam, restless and bittersweet",
+      "duygular": [
+        "sitem"
+      ]
+    },
+    "segâh": {
+      "stil": "Segâh makam, mystical and grave",
+      "duygular": [
+        "kabulleniş"
+      ]
+    },
+    "nikriz": {
+      "stil": "Nikriz makam, proud and bittersweet",
+      "duygular": [
+        "isyan"
+      ]
+    },
+    "gülizar": {
+      "stil": "Gülizar makam, tender Anatolian folk mode",
+      "duygular": [
+        "özlem"
+      ]
+    },
+    "gerdaniye": {
+      "stil": "Gerdaniye makam, high and open Anatolian folk mode",
+      "duygular": [
+        "özlem"
+      ]
+    },
+    "muhayyer": {
+      "stil": "Muhayyer makam, high-register Anatolian lament",
+      "duygular": [
+        "ayrılık"
+      ]
+    },
+    "mahur": {
+      "stil": "Mahur makam, bright and stately",
+      "duygular": [
+        "umut",
+        "coşku"
+      ]
+    },
+    "acemaşiran": {
+      "stil": "Acemaşiran makam, warm and stately",
+      "duygular": [
+        "kabulleniş"
+      ]
+    }
   },
   "duyguStil": {
     "aşk": "romantic, tender",
@@ -66,13 +382,29 @@
     "coşku": "joyful, danceable",
     "nostalji": "nostalgic, warm"
   },
-  "haricTut": "Arabic pop, Middle Eastern, Bollywood, Indian, Greek, flamenco, English lyrics",
+  "haricTut": "Arabic, Middle Eastern, Egyptian, khaleeji, belly dance, Bollywood, Indian, Greek, flamenco, English lyrics",
   "ipuclari": [
+    "Hazır tarzlar (pop, türkü, arabesk) referans sanatçı analizine dayanır; ayrıntı docs/referans-analizi.md.",
     "Style kutusunda en önemli şeyleri başa yaz: tarz, 'sung in Turkish', ana enstrüman.",
+    "'Middle Eastern', 'oriental', 'Arabic' yazma; makam tarifi (augmented second), 'melismatic', darbuka, kanun ve ud Suno'yu Arap pop'una kaydırır.",
+    "Exclude Styles kutusunu mutlaka doldur; Suno'nun resmi özelliği, istemediğin çalgı ve tarzı dışarıda tutar.",
+    "Makam adını yalnızca özellikle istiyorsan yaz; Suno çeyrek sesleri çalamaz ve makam adlarını Arap makamlarıyla karıştırabilir.",
     "Sözleri Custom Mode'da ş, ç, ğ, ı, ö, ü harfleriyle yaz; Suno Türkçeyi bu sayede doğru telaffuz eder.",
-    "'Middle Eastern' ya da genel 'Turkish' yazma; Arap müziğine kayar. Tarzı ve enstrümanı adıyla söyle.",
-    "Suno çeyrek sesleri tam çalamaz; makam adı ton rengini yine de yönlendirir. Hicaz ve Nihavend en iyi tanınanlar.",
-    "Her denemede tek bir şeyi değiştir (sadece enstrüman, sadece makam) ve sonucu not et.",
-    "Enstrümanı hem Style kutusunda hem sözlerdeki [Intro: ...] etiketinde söylemek etkisini artırır."
+    "Her denemede tek bir şeyi değiştir (sadece enstrüman, sadece tempo) ve sonucu not et.",
+    "Suno sanatçı adını kabul etmez; 'X tarzı' yerine o sanatçının sound'unu tarif et."
+  ],
+  "araplasmaRiski": [
+    "middle eastern",
+    "arabic",
+    "oriental",
+    "belly",
+    "augmented second",
+    "melism",
+    "darbuka",
+    "kanun",
+    "qanun",
+    "oud",
+    "ud ",
+    "makam"
   ]
 }

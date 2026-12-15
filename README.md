@@ -11,7 +11,7 @@ Türkçe şarkı sözü yazmak için bir **MCP sunucusu**. Sözleri Claude (ya d
 - **Sezdirme:** konuyu ("gurbet", "otogar") ya da duyguyu ("özledim", "üzgünüm") adıyla söyleyen satırları işaretleme
 - **Duygu bütünlüğü:** bölüm bölüm duygu haritası, çatışan satırlar ve sert duygu geçişleri
 - **Makam, usul ve yöre önerisi:** sözün duygusuna, hece ölçüsüne ve yöresine göre halk müziği türü (bozlak, maya, zeybek, horon...), makam, usul, çalgı ve bağlama tavrı; her öneri akademik kaynağıyla
-- **Suno için Türk sound'u:** klarnet, keman, kanun, yaylılar, bağlama, ud, ney; makam ve usul ile stil metni ve etiketli sözler
+- **Suno için Türk sound'u:** pop, türkü ve arabesk için referans sanatçı analizine dayanan, Arap sound'una kaymayan hazır stil metinleri ve etiketli sözler ([analiz](docs/referans-analizi.md))
 
 > Suno'nun herkese açık resmi bir API'si olmadığı için yk-muzik Suno'yu çağırmaz. Suno'ya yapıştıracağın metinleri üretir.
 
@@ -90,7 +90,7 @@ Elimde bir çay soğuyor
 
 `muzik_oner` (duygu: ayrılık, yöre: Kırşehir) → `bozlak`, serbest ritim, makamlar: Kürdi (53 eser), Muhayyerkürdi (44), Hicaz (16), bağlama; kaynak: Yılmaz ve Mak (2024)
 
-`suno_hazirla` (tarz: roman, enstrümanlar: klarnet, kanun) → `Turkish Roman havası, Romani dance music, sung in Turkish, Turkish G clarinet lead with expressive glissandos, kanun zither with plucked tremolo runs, ...`
+`suno_hazirla` (tarz: arabesk, duygu: ayrılık) → `Turkish arabesk ballad, 2000s fantezi, sung in Turkish, big Turkish string orchestra, piano, solo violin answers, heartbroken, melancholic, powerful emotional male vocal, slow 4/4, 76 BPM`
 
 ## Veriyi genişletmek
 

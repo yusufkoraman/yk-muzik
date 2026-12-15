@@ -17,7 +17,7 @@ import { sunoHazirla, sunoVerisi } from "./suno.js";
 import { sozDenetle } from "./denetle.js";
 import { muzikOner, turListesi, yoreVerisi, HAREKETLER } from "./yore.js";
 
-const server = new McpServer({ name: "yk-muzik", version: "0.2.0" });
+const server = new McpServer({ name: "yk-muzik", version: "0.3.0" });
 
 const json = (veri: unknown) => ({ content: [{ type: "text" as const, text: JSON.stringify(veri, null, 2) }] });
 
@@ -195,7 +195,7 @@ server.registerTool(
   {
     title: "Suno'ya hazırla / Prepare for Suno",
     description:
-      "Suno'nun Style kutusuna yapıştırılacak stil metnini, hariç tutulacak stilleri ve [Intro: klarnet taksim] gibi etiketlenmiş sözleri üretir. Türk enstrümanları: klarnet, keman, kanun, yaylılar, bağlama, ud, ney, kaval, darbuka, kemençe, davul zurna. Builds a Suno style prompt and tagged lyrics for Turkish sounds.",
+      "Suno'nun Style kutusuna yapıştırılacak stil metnini, Exclude Styles metnini ve [Intro: ...] gibi etiketlenmiş sözleri üretir. Hazır tarzlar pop, türkü ve arabesk referans sanatçı analizine dayanır ve Arap sound'una kaydıran ifadeleri kullanmaz; riskli bir ifade istenirse uyarilar alanında söyler. Builds a Suno style prompt and tagged lyrics for Turkish sounds.",
     inputSchema: {
       tarz: z.string().optional().describe(`Tarz: ${Object.keys(sunoVerisi().tarzlar).join(", ")}. halk_turu verilirse varsayılan türkü.`),
       duygu: z.string().optional(),
