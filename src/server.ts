@@ -11,12 +11,13 @@ import { bolumKafiye, kafiyeBul } from "./kafiye.js";
 import { bolumAhenk } from "./ahenk.js";
 import { bolumKlise } from "./klise.js";
 import { bolumDuygu, duyguGecisleri, duyguHaritasiOlustur, duyguListesi } from "./duygu.js";
-import { yapiSablonu, TARZLAR } from "./yapi.js";
+import { yapiSablonu, TARZLAR, BICIMLER } from "./yapi.js";
+import { imgeOner, alanListesi, IMGE_TURLERI } from "./imge.js";
 import { sunoHazirla, sunoVerisi } from "./suno.js";
 import { sozDenetle } from "./denetle.js";
 import { muzikOner, turListesi, yoreVerisi, HAREKETLER } from "./yore.js";
 
-const server = new McpServer({ name: "yk-muzik", version: "0.1.0" });
+const server = new McpServer({ name: "yk-muzik", version: "0.2.0" });
 
 const json = (veri: unknown) => ({ content: [{ type: "text" as const, text: JSON.stringify(veri, null, 2) }] });
 
@@ -24,6 +25,9 @@ const SOZ = z
   .string()
   .describe("Şarkı sözleri. Bölümleri [Kıta 1], [Nakarat], [Kıta 2] gibi köşeli parantezle etiketle. / Lyrics with [Section] tags.");
 const TARZ = z.enum(TARZLAR).describe("Tarz / genre");
+const BICIM = z
+  .enum(BICIMLER)
+  .describe("Nazım biçimi: koşma (11'li, abab), mani (7'li, aaxa), semai (8'li, abab), türkü (8'li, aaab + bağlama). Hece ölçüsünü, durağı ve kafiye düzenini belirler. / Turkish folk verse form");
 const DUYGU = z.string().describe(`Duygu / emotion. Örnekler: ${"aşk, ayrılık, özlem, gurbet, isyan, öfke, sitem, umut, kabulleniş, yalnızlık, coşku, nostalji"}`);
 
 server.registerTool(
@@ -49,14 +53,15 @@ server.registerTool(
   {
     title: "Yapı şablonu / Song structure template",
     description:
-      "Tarza göre bölüm sırası, satır sayısı, satır başına hedef hece ve durak verir. Yazmaya başlamadan önce çağır. Returns section layout and target syllables for a genre.",
+      "Tarza göre bölüm sırası, satır sayısı, satır başına hedef hece ve durak verir; biçim verilirse (koşma, mani, semai, türkü) her bölümün kafiye düzenini de verir. Yazmaya başlamadan önce çağır. Returns section layout, target syllables and (with a verse form) rhyme scheme.",
     inputSchema: {
       tarz: TARZ,
+      bicim: BICIM.optional(),
       olcu: z.number().int().min(4).max(16).optional().describe("Hece ölçüsü (7, 8, 11...) / fixed syllable meter"),
       satir_sayisi: z.number().int().min(2).max(16).optional().describe("Kıta başına satır / lines per verse"),
     },
   },
-  async ({ tarz, olcu, satir_sayisi }) => json(yapiSablonu(tarz, { olcu, satirSayisi: satir_sayisi })),
+  async ({ tarz, olcu, satir_sayisi, bicim }) => json(yapiSablonu(tarz, { olcu, satirSayisi: satir_sayisi, bicim })),
 );
 
 server.registerTool(
@@ -64,15 +69,19 @@ server.registerTool(
   {
     title: "Kafiye bul / Find rhymes",
     description:
-      "Bir kelimeyle kafiyeli, günlük dilde sık kullanılan Türkçe kelimeler önerir; redif ve kafiye kısmını ayırır. Suggests common Turkish rhymes for a word.",
+      "Bir kelimeyle kafiyeli, günlük dilde sık kullanılan Türkçe kelimeler önerir; redif ve kafiye kısmını ayırır. Alan verilirse (ev, kuş, yol...) şarkının imge dünyasındaki kelimeleri öne çıkarır, böylece kafiye anlamı bozmaz. Suggests common Turkish rhymes, optionally favoring words from the song's image field.",
     inputSchema: {
       kelime: z.string().describe("Kafiye aranacak kelime / word"),
       tur: z.enum(["yarım", "tam", "zengin"]).optional().describe("En az kafiye türü (varsayılan tam) / minimum rhyme strength"),
       hece: z.number().int().min(1).max(8).optional().describe("Sadece bu hece sayısındaki kelimeler / only words with this many syllables"),
       limit: z.number().int().min(1).max(100).optional(),
+      alan: z
+        .union([z.string(), z.array(z.string())])
+        .optional()
+        .describe(`İmge alanı, öne çıkarılacak kelimeler için: ${"ev, doğa, mevsim, kuş, yol, beden, zaman, ateş, su, eşya, şehir"}`),
     },
   },
-  async ({ kelime, tur, hece, limit }) => json(kafiyeBul(kelime, { tur, hece, limit })),
+  async ({ kelime, tur, hece, limit, alan }) => json(kafiyeBul(kelime, { tur, hece, limit, alan })),
 );
 
 server.registerTool(
@@ -122,6 +131,23 @@ server.registerTool(
 );
 
 server.registerTool(
+  "imge_oner",
+  {
+    title: "İmge öner / Suggest imagery",
+    description:
+      "Duyguya (ve konuya) göre benzetme, mecaz, kişileştirme, kinaye ve deyim adayları önerir; imge alanlarını, kafiye için alan kelimelerini, kaçınılacak konu kelimelerini ve seçim kurallarını verir. Yazmadan önce çağır. Suggests similes, metaphors, personification and Turkish idioms by emotion.",
+    inputSchema: {
+      duygu: DUYGU,
+      konu: z.string().optional().describe("Şarkının konusu / topic"),
+      alan: z.string().optional().describe(`Tek bir imge alanıyla sınırla: ${"ev, doğa, mevsim, kuş, yol, beden, zaman, ateş, su, eşya, şehir"}`),
+      tur: z.enum(IMGE_TURLERI).optional().describe("Sadece bu tür: benzetme, mecaz, kişileştirme, kinaye, deyim"),
+      limit: z.number().int().min(1).max(50).optional(),
+    },
+  },
+  async ({ duygu, konu, alan, tur, limit }) => json({ ...imgeOner(duygu, { konu, alan, tur, limit }), mevcutAlanlar: alanListesi() }),
+);
+
+server.registerTool(
   "duygu_kontrol",
   {
     title: "Duygu kontrolü / Emotion consistency",
@@ -150,17 +176,18 @@ server.registerTool(
   {
     title: "Söz denetimi / Full lyric audit",
     description:
-      "Hece, yapı, kafiye, ahenk, klişe ve duygu kontrollerini tek raporda verir; öncelikli bulgular ve 0-100 puan. Yazdıktan sonra çağır, sadece işaretli satırları düzelt. Runs all checks at once.",
+      "Hece, yapı, kafiye, nazım biçimi, ahenk, klişe, imge (benzetme, mecaz, deyim), sezdirme (konuyu ve duyguyu adıyla söyleme) ve duygu kontrollerini tek raporda verir; öncelikli bulgular ve 0-100 puan. Yazdıktan sonra çağır, sadece işaretli satırları düzelt. Runs all checks at once.",
     inputSchema: {
       soz: SOZ,
       tarz: TARZ.optional(),
+      bicim: BICIM.optional(),
       olcu: z.number().int().min(4).max(16).optional().describe("Hece ölçüsü / syllable meter"),
       ana_duygu: DUYGU.optional(),
       duygu_haritasi: z.record(z.string(), z.string()).optional(),
     },
   },
-  async ({ soz, tarz, olcu, ana_duygu, duygu_haritasi }) =>
-    json(sozDenetle({ soz, tarz, olcu, anaDuygu: ana_duygu, duyguHaritasi: duygu_haritasi })),
+  async ({ soz, tarz, bicim, olcu, ana_duygu, duygu_haritasi }) =>
+    json(sozDenetle({ soz, tarz, bicim, olcu, anaDuygu: ana_duygu, duyguHaritasi: duygu_haritasi })),
 );
 
 server.registerTool(
@@ -212,10 +239,11 @@ server.registerPrompt(
       konu: z.string().describe("Konu ya da hikâye"),
       tarz: z.string().optional(),
       duygu: z.string().optional(),
+      bicim: z.string().optional().describe("koşma, mani, semai, türkü"),
       enstrumanlar: z.string().optional().describe("Virgülle: klarnet, kanun, bağlama"),
     },
   },
-  ({ konu, tarz, duygu, enstrumanlar }) => ({
+  ({ konu, tarz, duygu, bicim, enstrumanlar }) => ({
     messages: [
       {
         role: "user",
@@ -225,12 +253,13 @@ server.registerPrompt(
 Konu: ${konu}
 Tarz: ${tarz ?? "sen öner"}
 Ana duygu: ${duygu ?? "konudan çıkar"}
+Nazım biçimi: ${bicim ?? "tarza göre seç (koşma, mani, semai, türkü)"}
 Enstrümanlar: ${enstrumanlar ?? "tarza göre öner"}
 
 Adımlar:
-1. yapi_sablonu ve duygu_haritasi araçlarıyla bölümleri, hedef heceleri ve her bölümün duygusunu/imgelerini planla.
-2. Sözleri [Kıta 1], [Nakarat], [Kıta 2], [Nakarat] etiketleriyle yaz. Konuşma dili, somut imgeler, klişe yok, telifli söz yok.
-3. soz_denetle ile denetle; yalnızca işaretli satırları düzelt. En fazla 3 tur.
+1. yapi_sablonu (biçimle), duygu_haritasi ve imge_oner araçlarıyla bölümleri, hedef heceleri, kafiye düzenini, her bölümün duygusunu ve şarkının TEK ana imge alanını planla.
+2. Sözleri [Kıta 1], [Nakarat], [Kıta 2], [Nakarat] etiketleriyle yaz. Konuşma dili; konuyu ve duyguyu adıyla söyleme, imgeyle sezdir; her kıtada en az bir benzetme ya da mecaz, nakaratta bir kinaye ya da deyim; kökte gerçek kafiye. Klişe yok, telifli söz yok.
+3. soz_denetle ile (biçim vererek) denetle; yalnızca işaretli satırları düzelt. En fazla 3 tur.
 4. suno_hazirla ile stil metnini ve etiketli sözleri çıkar.
 5. Sonucu göster: sözler, Suno stil metni, hariç tutulacaklar ve kısa bir not.`,
         },

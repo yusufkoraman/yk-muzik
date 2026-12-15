@@ -6,6 +6,7 @@
 import { kelimeler, type Bolum } from "./metin.js";
 import { heceSayisi } from "./hece.js";
 import { kelimeListesiOku } from "./veri.js";
+import { alanKelimeleri } from "./imge.js";
 
 const I = ["ı", "i", "u", "ü"];
 const A = ["a", "e"];
@@ -161,6 +162,8 @@ export interface KafiyeAday {
   kafiye: string;
   redif: string;
   hece: number;
+  /** Kelime, istenen imge alanından (ev, kuş, yol...) geliyorsa true */
+  alanda?: boolean;
 }
 
 const MIN_SES: Record<"yarım" | "tam" | "zengin", number> = { yarım: 1, tam: 2, zengin: 3 };
@@ -168,12 +171,15 @@ const MIN_SES: Record<"yarım" | "tam" | "zengin", number> = { yarım: 1, tam: 2
 /** Kelime listesinden kafiyeli kelimeler önerir; günlük kullanımı yüksek olanlar önce. */
 export function kafiyeBul(
   hedef: string,
-  secenek: { tur?: "yarım" | "tam" | "zengin"; hece?: number; limit?: number } = {},
+  secenek: { tur?: "yarım" | "tam" | "zengin"; hece?: number; limit?: number; alan?: string | string[] } = {},
 ): KafiyeAday[] {
   const kelime = kelimeler(hedef).at(-1);
   if (!kelime) return [];
   const minSes = MIN_SES[secenek.tur ?? "tam"];
   const limit = secenek.limit ?? 30;
+  const alanKok = secenek.alan ? alanKelimeleri(secenek.alan) : [];
+  const alandaMi = (k: string) =>
+    alanKok.some((a) => k.startsWith(a) && k.length <= a.length + (a.length >= 4 ? 5 : 3));
   const adaylar: (KafiyeAday & { puan: number })[] = [];
   for (const { kelime: k, frekans } of kelimeListesiOku()) {
     if (k === kelime || k.endsWith(kelime) || kelime.endsWith(k)) continue;
@@ -193,11 +199,60 @@ export function kafiyeBul(
       (adayEk.length >= ortakUz && adayEk !== hedefEk) || // kafiye yalnızca adayın ekinden
       (hedefEk.length >= ortakUz && !s.redif && s.tur !== "asonans"); // kafiye yalnızca hedefin ekinden
     const kafiyePuan = s.tur === "asonans" ? 5 : kafiyeSes * 10;
-    const puan = kafiyePuan + ortakUz * 3 + Math.log10(frekans + 1) - (zayif ? 15 : 0);
-    adaylar.push({ kelime: k, tur: s.tur, kafiye: s.kafiye, redif: s.redif, hece: heceSayisi(k), puan });
+    const alanda = alanKok.length > 0 && alandaMi(k);
+    const puan = kafiyePuan + ortakUz * 3 + Math.log10(frekans + 1) - (zayif ? 15 : 0) + (alanda ? 12 : 0);
+    adaylar.push({ kelime: k, tur: s.tur, kafiye: s.kafiye, redif: s.redif, hece: heceSayisi(k), ...(alanda ? { alanda } : {}), puan });
   }
   return adaylar
     .sort((a, b) => b.puan - a.puan)
     .slice(0, limit)
     .map(({ puan: _p, ...r }) => r);
+}
+
+/** Kafiye var ama zayıf mı: yalnızca ek tekrarı, yalnızca ünlü benzerliği ya da tek ünlüden ibaret yarım kafiye. */
+export function zayifKafiye(s: KafiyeSonucu): boolean {
+  if (s.tur === "sadece redif" || s.tur === "asonans") return true;
+  return s.tur === "yarım" && /^[aeıioöuüâîû]$/.test(s.kafiye);
+}
+
+export interface DesenSonucu {
+  desen: string;
+  uyuyor: boolean;
+  /** Kafiyeli olması gerekip olmayan satır çiftleri */
+  eksik: [number, number][];
+  /** Kafiyeli ama zayıf çiftler */
+  zayif: { satirlar: [number, number]; tur: KafiyeTuru; kelimeler: string }[];
+}
+
+/**
+ * Bölümü kafiye desenlerine (abab, aaxa...) karşı dener; en iyi uyanı döndürür.
+ * Bölüm desenden uzunsa desen her dörtlüğe ayrı uygulanır.
+ */
+export function desenKontrol(bolum: Bolum, desenler: string[]): DesenSonucu {
+  const sonuclar = desenler.map((desen) => {
+    const eksik: [number, number][] = [];
+    const zayif: DesenSonucu["zayif"] = [];
+    const n = desen.length;
+    for (let bas = 0; bas + n <= bolum.satirlar.length; bas += n) {
+      const gruplar = new Map<string, number[]>();
+      [...desen].forEach((h, i) => {
+        if (h !== "x") gruplar.set(h, [...(gruplar.get(h) ?? []), bas + i]);
+      });
+      for (const idx of gruplar.values()) {
+        for (const j of idx.slice(1)) {
+          const i = idx[0];
+          const s = satirKafiye(bolum.satirlar[i], bolum.satirlar[j]);
+          const cift: [number, number] = [i + 1, j + 1];
+          if (!kafiyeli(s)) eksik.push(cift);
+          else if (zayifKafiye(s)) {
+            const son = (x: string) => kelimeler(x).at(-1) ?? "";
+            zayif.push({ satirlar: cift, tur: s.tur, kelimeler: `${son(bolum.satirlar[i])} ~ ${son(bolum.satirlar[j])}` });
+          }
+        }
+      }
+    }
+    return { desen, uyuyor: eksik.length === 0, eksik, zayif };
+  });
+  sonuclar.sort((a, b) => a.eksik.length - b.eksik.length || a.zayif.length - b.zayif.length);
+  return sonuclar[0];
 }
